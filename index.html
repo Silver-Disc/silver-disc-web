@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Silver Disc helps businesses run better, sell more effectively, and reduce repetitive work through connected systems and automation. Meancore by Silver Disc shapes brand identity and digital experience." />
+    <meta property="og:title" content="Silver Disc — Connected systems. Better business." />
+    <meta property="og:description" content="Business systems, revenue operations and practical AI automation, paired with Meancore by Silver Disc." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet" />
+    <title>Silver Disc — Connected systems. Better business.</title>
+  </head>
+  <body id="site-body">
+    <div id="root"></div>
+
+    <!-- Static declaration lets Netlify detect the React-rendered enquiry form. -->
+    <form name="silver-disc-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true" hidden>
+      <input type="hidden" name="form-name" value="silver-disc-enquiry" />
+      <input type="text" name="bot-field" />
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <select name="project-type"><option>Revenue &amp; sales systems</option></select>
+      <textarea name="message"></textarea>
+      <div data-netlify-recaptcha="true"></div>
+    </form>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
