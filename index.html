@@ -17,14 +17,14 @@
   <body id="site-body">
     <div id="root"></div>
 
-    <!-- Static declaration lets Netlify detect the React-rendered enquiry form. -->
-    <form name="silver-disc-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true" hidden>
-      <input type="hidden" name="form-name" value="silver-disc-enquiry" />
+    <!-- Static declaration matches the React-rendered Netlify contact form. -->
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true" hidden>
+      <input type="hidden" name="form-name" value="contact" />
       <input type="text" name="bot-field" />
       <input type="text" name="name" />
       <input type="email" name="email" />
-      <select name="project-type"><option>Revenue &amp; sales systems</option></select>
-      <textarea name="message"></textarea>
+      <select name="category"><option>Revenue &amp; sales systems</option></select>
+      <textarea name="situation"></textarea>
       <div data-netlify-recaptcha="true"></div>
     </form>
 
