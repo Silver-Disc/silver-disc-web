@@ -1438,42 +1438,43 @@ const HeroAndTunnelExperience: React.FC = () => {
           }}
         >
           <div className="max-w-2xl">
-            <p className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-[#A3A3A3]">
-              Silver Disc · Meancore by Silver Disc
+            <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#A3A3A3] sm:mb-8">
+              Silver Disc <span className="mx-2 text-[#555]">/</span> Meancore
             </p>
 
-            <h1 className="text-[46px] font-bold leading-[1.02] tracking-[-0.035em] text-white sm:text-[68px] lg:text-[84px]">
-              Run the business.<br />
-              Not after it.
+            <h1 className="text-[clamp(3.5rem,8vw,7.5rem)] font-bold leading-[0.91] tracking-[-0.075em] text-white">
+              <span className="block">Run the business.</span>
+              <span className="mt-1 block text-[#929292]">Not after it.</span>
             </h1>
 
-            <p className="mt-5 text-[22px] font-medium leading-[1.25] tracking-[-0.02em] text-[#D4D4D4] sm:text-[28px]">
-              Build the brand. Don&apos;t just dress it.
+            <p className="mt-7 max-w-2xl text-[clamp(1.35rem,2.5vw,2rem)] font-medium leading-[1.12] tracking-[-0.045em] text-[#E2E2E2] sm:mt-9">
+              Make your brand mean something.
             </p>
 
-            <p className="mt-6 max-w-lg text-[16px] font-normal leading-[1.6] text-[#A3A3A3] sm:text-[18px]">
-              Connected sales systems, practical automation and digital experiences, built around how your team works.
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            <div className="mt-10 flex flex-wrap items-center gap-3 sm:mt-12 sm:gap-4">
               <a
                 href="#work"
-                className="inline-flex items-center justify-center border border-white bg-white px-6 py-3.5 text-[14px] font-bold tracking-[-0.01em] text-black transition-colors hover:bg-[#F4F4F4]"
+                className="group inline-flex min-h-[76px] items-center gap-4 border border-[#777] bg-[#111] px-3 py-3 text-left text-white transition-colors hover:border-white hover:bg-[#191919] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                aria-label="Explore the work"
               >
-                Explore the work
+                <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#8A8A8A] bg-[radial-gradient(circle_at_35%_30%,#555,#222_55%,#111)] shadow-[inset_0_1px_2px_rgba(255,255,255,0.2),0_2px_8px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:rotate-[32deg]">
+                  <span className="absolute left-1/2 top-[5px] h-3 w-[2px] -translate-x-1/2 bg-white shadow-[0_0_5px_rgba(255,255,255,0.6)]" />
+                  <span className="h-2 w-2 rounded-full border border-white/70 bg-[#777]" />
+                </span>
+                <span className="flex flex-col gap-1 pr-3">
+                  <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#8E8E8E]">01 · Select</span>
+                  <span className="text-[13px] font-bold uppercase tracking-[0.08em]">Explore the work</span>
+                </span>
+                <span className="pr-1 text-lg text-[#A3A3A3] transition-transform group-hover:translate-x-1 group-hover:text-white" aria-hidden="true">↗</span>
               </a>
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center border border-white/30 bg-black/60 px-6 py-3.5 text-[14px] font-medium tracking-[-0.01em] text-white transition-colors hover:border-white"
+                className="group inline-flex min-h-[76px] items-center justify-between gap-8 border border-white/25 bg-black/40 px-5 py-4 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#D8D8D8] transition-colors hover:border-white/70 hover:bg-white/[0.04] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
-                Start a conversation
+                <span>Start a conversation</span>
+                <span className="text-lg text-[#777] transition-transform group-hover:translate-x-1 group-hover:text-white" aria-hidden="true">↗</span>
               </a>
             </div>
-          </div>
-
-          <div className="mt-8 flex items-center justify-between border-t border-white/15 pt-5 text-xs text-[#8E8E8E] lg:mt-16 lg:max-w-xl">
-            <span>Scroll to engage mechanical reload &amp; enter system tunnel</span>
-            <span className="tabular-nums">01 / 03</span>
           </div>
         </div>
 
