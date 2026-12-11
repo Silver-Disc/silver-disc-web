@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solstice &amp; Roam — Brand Craft vs. Generic Travel Templates</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-cursor: cubic-bezier(0.25, 1, 0.35, 1);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F4F2ED;
+      color: #18181B;
+      overflow-x: hidden;
+    }
+
+    /* Architectural Gallery Grid Backdrop */
+    .gallery-grid {
+      background-size: 36px 36px;
+      background-image:
+        linear-gradient(to right, rgba(24, 24, 27, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 24, 27, 0.04) 1px, transparent 1px);
+    }
+
+    /* Realistic MacBook Hardware Chassis */
+    .laptop-lid {
+      background: linear-gradient(155deg, #27272A 0%, #121214 100%);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.16),
+        0 0 0 3px #18181B,
+        0 32px 64px -16px rgba(28, 25, 23, 0.28),
+        0 12px 24px -8px rgba(28, 25, 23, 0.15);
+      transition: box-shadow 0.8s var(--ease-spring);
+    }
+
+    .laptop-lid.is-branded {
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.2),
+        0 0 0 3px #18181B,
+        0 36px 76px -14px rgba(28, 53, 45, 0.32),
+        0 14px 28px -8px rgba(200, 90, 50, 0.14);
+    }
+
+    .laptop-base {
+      background: linear-gradient(180deg, #E4E4E7 0%, #A1A1AA 48%, #71717A 100%);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.8),
+        0 16px 32px -8px rgba(24, 24, 27, 0.35);
+    }
+
+    .laptop-notch-lip {
+      background: linear-gradient(180deg, #A1A1AA 0%, #D4D4D8 100%);
+      box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    /* =====================================================================
+       TRAVEL SITE MORPHING TOKENS:
+       GENERIC AI TEMPLATE ("AeroTrip.ai") -> BESPOKE BRAND ("Solstice & Roam")
+       ===================================================================== */
+
+    /* 1. Root Website Canvas */
+    #travel-viewport {
+      background-color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      color: #0F172A;
+      transition: background-color 0.7s var(--ease-spring), color 0.5s ease;
+    }
+    #travel-viewport.branded-shell {
+      background-color: #FAF6F0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #1C352D;
+    }
+
+    /* 2. Top Navigation Header */
+    #site-navbar {
+      background-color: #FFFFFF;
+      border-bottom: 1px solid #E2E8F0;
+      padding: 10px 18px;
+      transition: all 0.65s var(--ease-spring);
+    }
+    #site-navbar.branded-nav {
+      background-color: rgba(250, 246, 240, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(28, 53, 45, 0.1);
+      padding: 14px 24px;
+    }
+
+    .brand-serif {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    /* 3. Hero Banner Container */
+    #hero-section {
+      background: linear-gradient(180deg, #F8FAFC 0%, #EFF6FF 100%);
+      border-bottom: 1px solid #E2E8F0;
+      padding: 20px 20px 22px 20px;
+      transition: all 0.7s var(--ease-spring);
+    }
+    #hero-section.branded-hero {
+      background: linear-gradient(165deg, #F4ECE1 0%, #FAF6F0 65%, #EFE5D8 100%);
+      border-bottom: 1px solid rgba(28, 53, 45, 0.08);
+      padding: 24px 26px 26px 26px;
+    }
+
+    /* 4. Interactive Search Widget */
+    #search-widget {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      padding: 10px;
+      transition: all 0.65s var(--ease-spring);
+    }
+    #search-widget.branded-search {
+      background: #FFFDF9;
+      border: 1px solid rgba(28, 53, 45, 0.14);
+      border-radius: 18px;
+      box-shadow: 0 14px 34px -8px rgba(28, 53, 45, 0.1), 0 2px 6px rgba(28, 53, 45, 0.04);
+      padding: 12px 14px;
+    }
+
+    .search-field-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 7px;
+      transition: all 0.5s var(--ease-spring);
+    }
+    .branded-search .search-field-box {
+      background: #F6F1E9;
+      border: 1px solid rgba(28, 53, 45, 0.09);
+      border-radius: 12px;
+    }
+    .branded-search .search-field-box:focus-within {
+      background: #FFFFFF;
+      border-color: #C85A32;
+      box-shadow: 0 0 0 3px rgba(200, 90, 50, 0.12);
+    }
+
+    #btn-search-submit {
+      background-color: #2563EB;
+      color: #FFFFFF;
+      border-radius: 7px;
+      font-weight: 600;
+      transition: all 0.55s var(--ease-spring);
+    }
+    #btn-search-submit:hover {
+      background-color: #1D4ED8;
+    }
+    .branded-search #btn-search-submit {
+      background-color: #C85A32;
+      color: #FFFDF9;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(200, 90, 50, 0.28);
+    }
+    .branded-search #btn-search-submit:hover {
+      background-color: #B24B26;
+    }
+
+    /* Mood / Vibe Quick-Pick Chips (Enhanced in Branded State) */
+    .vibe-chip {
+      background: #EFF6FF;
+      color: #2563EB;
+      border: 1px solid #BFDBFE;
+      border-radius: 6px;
+      font-size: 11px;
+      padding: 3px 9px;
+      transition: all 0.45s var(--ease-spring);
+    }
+    .vibe-chip.active-vibe {
+      background: #2563EB;
+      color: #FFFFFF;
+      border-color: #2563EB;
+    }
+
+    .branded-hero .vibe-chip {
+      background: rgba(28, 53, 45, 0.05);
+      color: #1C352D;
+      border: 1px solid rgba(28, 53, 45, 0.14);
+      border-radius: 9999px;
+      padding: 4px 12px;
+      font-weight: 500;
+    }
+    .branded-hero .vibe-chip:hover {
+      background: rgba(28, 53, 45, 0.1);
+    }
+    .branded-hero .vibe-chip.active-vibe {
+      background: #1C352D;
+      color: #FAF6F0;
+      border-color: #1C352D;
+    }
+
+    /* 5. Package Cards */
+    .package-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      transition: all 0.65s var(--ease-spring);
+    }
+    .package-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    .branded-cards .package-card {
+      background: #FFFDF9;
+      border: 1px solid rgba(28, 53, 45, 0.11);
+      border-radius: 16px;
+      box-shadow: 0 6px 20px -6px rgba(28, 53, 45, 0.08);
+    }
+    .branded-cards .package-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px -8px rgba(28, 53, 45, 0.14);
+      border-color: rgba(200, 90, 50, 0.35);
+    }
+
+    .card-cta-btn {
+      background: #EFF6FF;
+      color: #2563EB;
+      border: 1px solid #DBEAFE;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 11px;
+      padding: 6px 10px;
+      transition: all 0.5s var(--ease-spring);
+    }
+    .card-cta-btn:hover {
+      background: #2563EB;
+      color: #FFFFFF;
+    }
+    .branded-cards .card-cta-btn {
+      background: #1C352D;
+      color: #FAF6F0;
+      border: 1px solid #1C352D;
+      border-radius: 9999px;
+      padding: 6px 14px;
+      font-weight: 500;
+    }
+    .branded-cards .card-cta-btn:hover {
+      background: #C85A32;
+      border-color: #C85A32;
+    }
+
+    /* =====================================================================
+       COLLABORATIVE CURSORS & FIGMA SELECTION BOUNDING BOXES
+       ===================================================================== */
+    .selection-highlight {
+      position: relative;
+      outline: 2px solid var(--sel-color, #C85A32) !important;
+      outline-offset: 2px;
+      z-index: 25;
+    }
+    .selection-highlight::after {
+      content: attr(data-editor);
+      position: absolute;
+      top: -20px;
+      left: -2px;
+      background: var(--sel-color, #C85A32);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1;
+      padding: 3.5px 7px;
+      border-radius: 5px 5px 5px 0;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+      z-index: 30;
+    }
+
+    .selection-handles {
+      position: absolute;
+      inset: -4px;
+      pointer-events: none;
+      z-index: 28;
+      border: 1.5px solid var(--sel-color, #C85A32);
+      border-radius: 6px;
+      animation: handlePop 0.38s ease-out;
+    }
+    .selection-handles span {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--sel-color, #C85A32);
+      border-radius: 1.5px;
+    }
+    .selection-handles span:nth-child(1) { top: -3.5px; left: -3.5px; }
+    .selection-handles span:nth-child(2) { top: -3.5px; right: -3.5px; }
+    .selection-handles span:nth-child(3) { bottom: -3.5px; left: -3.5px; }
+    .selection-handles span:nth-child(4) { bottom: -3.5px; right: -3.5px; }
+
+    @keyframes handlePop {
+      0% { transform: scale(1.025); opacity: 0.35; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .swarm-cursor {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 60;
+      will-change: transform, opacity;
+      transition:
+        transform 0.54s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.35s ease;
+    }
+    .swarm-cursor.clicking svg {
+      transform: scale(0.84) translate(2px, 2px);
+    }
+    .swarm-cursor svg {
+      transition: transform 0.14s ease;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.28));
+    }
+
+    .click-ripple {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      border: 2px solid currentColor;
+      transform: translate(-50%, -50%) scale(0.2);
+      opacity: 0.9;
+      pointer-events: none;
+      z-index: 55;
+      animation: rippleOut 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes rippleOut {
+      to {
+        transform: translate(-50%, -50%) scale(1.85);
+        opacity: 0;
+      }
+    }
+
+    /* Clean internal scrollbar */
+    #travel-scroll-area::-webkit-scrollbar {
+      width: 6px;
+    }
+    #travel-scroll-area::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    #travel-scroll-area::-webkit-scrollbar-thumb {
+      background: rgba(120, 113, 108, 0.28);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between gallery-grid selection:bg-amber-900/15 selection:text-amber-950">
+
+  <!-- Top Editorial Header -->
+  <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-2 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+    <div class="flex items-center gap-2.5">
+      <div class="w-7 h-7 rounded-lg bg-stone-900 text-stone-50 flex items-center justify-center shadow-sm">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <span class="text-sm font-semibold tracking-tight text-stone-800">Brand Identity &amp; Intuitive UX</span>
+    </div>
+
+    <!-- Live State Indicator Pill -->
+    <div id="status-badge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-medium bg-blue-500/10 border border-blue-500/25 text-blue-700 transition-all duration-500">
+      <span id="status-dot" class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+      <span id="status-text">Generic AI Travel Template — Functional, Zero Soul</span>
+    </div>
+  </header>
+
+  <!-- Main Center Stage: MacBook Device Mockup -->
+  <main class="flex-1 flex flex-col items-center justify-center px-3 sm:px-6 py-2">
+    <div class="w-full max-w-5xl mx-auto flex flex-col items-center">
+
+      <!-- Laptop Lid & Bezel -->
+      <div id="laptop-lid" class="laptop-lid relative w-full rounded-t-[20px] sm:rounded-t-[26px] p-2.5 sm:p-4 pb-3 sm:pb-5">
+
+        <!-- Webcam Notch -->
+        <div class="mx-auto w-24 sm:w-32 h-3.5 sm:h-4 bg-black rounded-b-xl mb-1.5 sm:mb-2 flex items-center justify-center gap-2 border-x border-b border-white/10">
+          <span class="w-1.5 h-1.5 rounded-full bg-zinc-800 ring-1 ring-zinc-700"></span>
+          <span class="w-1 h-1 rounded-full bg-emerald-500/60"></span>
+        </div>
+
+        <!-- ===============================================================
+             LAPTOP SCREEN VIEWPORT (Browser Chrome + Live Travel App + Swarm)
+             =============================================================== -->
+        <div id="travel-viewport" class="relative w-full h-[495px] sm:h-[550px] rounded-lg sm:rounded-xl overflow-hidden flex flex-col shadow-inner">
+
+          <!-- CURSOR SWARM OVERLAY LAYER -->
+          <div id="cursor-swarm-layer" class="absolute inset-0 pointer-events-none overflow-hidden z-50"></div>
+
+          <!-- Minimal Browser Top Bar -->
+          <div id="browser-bar" class="bg-slate-100 border-b border-slate-200/90 px-3 py-1.5 flex items-center justify-between shrink-0 transition-colors duration-500">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-400/90"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400/90"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/90"></span>
+            </div>
+            <div id="browser-url-pill" class="bg-white/90 border border-slate-200/80 rounded-md px-3 py-0.5 text-[10px] sm:text-[11px] text-slate-500 font-medium flex items-center gap-1.5 shadow-2xs">
+              <svg class="w-3 h-3 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              <span id="browser-url-text">aerotrip-ai-booking.app</span>
+            </div>
+            <div class="w-10"></div>
+          </div>
+
+          <!-- 1. WEBSITE NAVIGATION HEADER -->
+          <nav id="site-navbar" class="flex items-center justify-between shrink-0 relative">
+            <div class="flex items-center gap-2.5">
+              <!-- Brand Mark -->
+              <div id="brand-logo-icon" class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center transition-all duration-500 shadow-xs">
+                <svg id="logo-svg-generic" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                </svg>
+                <svg id="logo-svg-branded" class="w-4 h-4 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+              </div>
+              <div>
+                <span id="brand-name" class="font-bold text-sm sm:text-base tracking-tight text-slate-900 transition-all duration-500">
+                  AeroTrip.ai
+                </span>
+                <span id="brand-tagline" class="hidden sm:inline-block ml-2 text-[11px] text-slate-400 font-normal">
+                  Smart Travel Engine
+                </span>
+              </div>
+            </div>
+
+            <!-- Nav Links -->
+            <div id="nav-links-group" class="hidden md:flex items-center gap-5 text-xs font-medium text-slate-600">
+              <button type="button" data-filter="all" class="nav-filter-link hover:text-blue-600 transition-colors cursor-pointer">Destinations</button>
+              <button type="button" data-filter="coastal" class="nav-filter-link hover:text-blue-600 transition-colors cursor-pointer">Packages</button>
+              <button type="button" data-filter="cultural" class="nav-filter-link hover:text-blue-600 transition-colors cursor-pointer">Deals</button>
+            </div>
+
+            <!-- Saved Trips / Account Action -->
+            <div class="flex items-center gap-2">
+              <button id="btn-saved-trips" type="button" class="text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 transition-all flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-3.5 h-3.5 text-rose-500" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
+                </svg>
+                <span id="saved-count-label">Saved (0)</span>
+              </button>
+            </div>
+          </nav>
+
+          <!-- 2. SCROLLABLE LANDING PAGE CONTENT -->
+          <div id="travel-scroll-area" class="flex-1 overflow-y-auto relative">
+
+            <!-- HERO SECTION + FUNCTIONAL SEARCH WIDGET -->
+            <section id="hero-section" class="relative">
+              <div class="max-w-4xl mx-auto">
+                <!-- Eyebrow Badge -->
+                <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+                  <span id="hero-eyebrow" class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-blue-600 bg-blue-100/70 px-2.5 py-0.5 rounded-md">
+                    <span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>
+                    AI-Powered Trip Planner
+                  </span>
+                  <span id="hero-trust-note" class="text-[11px] text-slate-500">
+                    Compare 500+ airlines &amp; hotels instantly
+                  </span>
+                </div>
+
+                <!-- Hero Headline -->
+                <h1 id="hero-headline" class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 leading-tight">
+                  Explore The World With AI Travel Deals
+                </h1>
+                <p id="hero-subheadline" class="text-xs sm:text-[13px] text-slate-600 mt-1 max-w-2xl">
+                  Search flights, hotels, and curated vacation packages in seconds with automated price optimization.
+                </p>
+
+                <!-- FUNCTIONAL LANDING PAGE SEARCH BAR -->
+                <form id="search-widget" class="mt-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center" onsubmit="return false;">
+                  <!-- Destination Input -->
+                  <div class="sm:col-span-5 search-field-box px-3 py-1.5 flex items-center gap-2">
+                    <svg id="search-pin-icon" class="w-4 h-4 text-blue-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <div class="flex-1 min-w-0">
+                      <label id="label-dest" for="input-destination" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                        Destination
+                      </label>
+                      <input
+                        id="input-destination"
+                        type="text"
+                        placeholder="e.g. Kyoto, Amalfi, Patagonia..."
+                        class="w-full bg-transparent text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none truncate"
+                      />
+                    </div>
+                    <button id="btn-clear-search" type="button" class="hidden text-slate-400 hover:text-slate-700 text-xs px-1 cursor-pointer" title="Clear search">✕</button>
+                  </div>
+
+                  <!-- Season / Dates Selector -->
+                  <div class="sm:col-span-3 search-field-box px-3 py-1.5 flex items-center gap-2">
+                    <svg id="search-cal-icon" class="w-4 h-4 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <div class="flex-1 min-w-0">
+                      <label id="label-dates" for="select-season" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                        Dates
+                      </label>
+                      <select id="select-season" class="w-full bg-transparent text-xs font-medium text-slate-900 focus:outline-none cursor-pointer">
+                        <option value="any">Anytime · Flexible</option>
+                        <option value="autumn">Oct – Nov · Autumn</option>
+                        <option value="spring">Apr – May · Spring</option>
+                        <option value="summer">Jun – Aug · Summer</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- Interactive Guests Stepper -->
+                  <div class="sm:col-span-2 search-field-box px-2.5 py-1.5 flex items-center justify-between">
+                    <div>
+                      <span id="label-guests" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400">Guests</span>
+                      <span id="guest-count-display" class="text-xs font-semibold text-slate-900">2 Adults</span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <button id="btn-guest-minus" type="button" class="w-5 h-5 rounded bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-bold flex items-center justify-center cursor-pointer">-</button>
+                      <button id="btn-guest-plus" type="button" class="w-5 h-5 rounded bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-bold flex items-center justify-center cursor-pointer">+</button>
+                    </div>
+                  </div>
+
+                  <!-- Search Button -->
+                  <div class="sm:col-span-2 h-full">
+                    <button id="btn-search-submit" type="button" class="w-full h-full min-h-[40px] px-3 py-2 text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+                      </svg>
+                      <span id="search-btn-text">Search Deals</span>
+                    </button>
+                  </div>
+                </form>
+
+                <!-- Quick Vibe / Filter Pills -->
+                <div id="vibe-chips-bar" class="mt-3 flex flex-wrap items-center gap-1.5">
+                  <span id="vibe-prompt-label" class="text-[11px] font-medium text-slate-500 mr-1">Popular filters:</span>
+                  <button type="button" data-vibe="all" class="vibe-chip active-vibe cursor-pointer">All Packages</button>
+                  <button type="button" data-vibe="cultural" class="vibe-chip cursor-pointer">Cultural &amp; Heritage</button>
+                  <button type="button" data-vibe="coastal" class="vibe-chip cursor-pointer">Coastal &amp; Sea</button>
+                  <button type="button" data-vibe="alpine" class="vibe-chip cursor-pointer">Mountain &amp; Rail</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- RECOMMENDED PACKAGES SECTION -->
+            <section id="packages-section" class="max-w-4xl mx-auto px-4 sm:px-6 py-4">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h2 id="packages-heading" class="text-sm sm:text-base font-bold text-slate-900">
+                    Recommended Travel Packages
+                  </h2>
+                  <p id="packages-subheading" class="text-[11px] text-slate-500">
+                    Top-rated bundles selected by our recommendation algorithm
+                  </p>
+                </div>
+                <span id="results-counter" class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
+                  Showing 3 of 3 packages
+                </span>
+              </div>
+
+              <!-- 3-Column Package Cards Grid -->
+              <div id="packages-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <!-- Cards rendered & morphed seamlessly via JS -->
+              </div>
+            </section>
+
+          </div>
+
+          <!-- INTERACTIVE ITINERARY / BOOKING DRAWER OVERLAY (Works in both states!) -->
+          <div id="itinerary-modal" class="hidden absolute inset-0 z-40 bg-black/45 backdrop-blur-xs flex items-end sm:items-center justify-center p-3 sm:p-5 transition-opacity">
+            <div id="itinerary-modal-card" class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transform transition-all">
+              <div id="modal-art-header" class="h-28 relative flex items-end p-4 text-white">
+                <button id="btn-close-modal" type="button" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-black/40 hover:bg-black/60 text-white text-xs flex items-center justify-center cursor-pointer">✕</button>
+                <div>
+                  <span id="modal-badge" class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-white/20 backdrop-blur-xs">7 Days</span>
+                  <h3 id="modal-title" class="text-lg font-bold leading-tight mt-1">Kyoto Autumn</h3>
+                </div>
+              </div>
+              <div class="p-4 space-y-3">
+                <p id="modal-desc" class="text-xs text-slate-600 leading-relaxed"></p>
+                <div id="modal-highlights" class="bg-slate-50 rounded-xl p-3 space-y-1.5 text-xs"></div>
+                <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                  <div>
+                    <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Total Estimate (<span id="modal-guests-note">2 Adults</span>)</span>
+                    <span id="modal-total-price" class="text-base font-bold text-slate-900">$3,798</span>
+                  </div>
+                  <button id="btn-confirm-hold" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-blue-600 text-white hover:opacity-95 transition-all cursor-pointer">
+                    Reserve Spot
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Micro Toast inside Screen -->
+          <div id="screen-toast" class="pointer-events-none opacity-0 translate-y-2 transition-all duration-300 absolute bottom-3 right-3 z-40 bg-stone-900/92 backdrop-blur-md text-stone-50 text-[11px] font-medium px-3 py-1.5 rounded-lg border border-white/15 shadow-lg flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
+            <span id="screen-toast-text">Initializing brand tokens...</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Laptop Aluminum Base & Hinge -->
+      <div class="laptop-base relative w-[106%] max-w-[1080px] h-3.5 sm:h-4 rounded-b-2xl flex justify-center">
+        <div class="laptop-notch-lip w-24 sm:w-32 h-1.5 sm:h-2 rounded-b-lg"></div>
+      </div>
+      <div class="w-[95%] h-4 bg-stone-900/20 blur-xl rounded-full -mt-1"></div>
+
+    </div>
+
+    <!-- ===============================================================
+         CONTROLS BELOW THE LAPTOP
+         =============================================================== -->
+    <div class="mt-5 sm:mt-6 flex flex-col items-center gap-2.5 w-full max-w-xl px-4">
+
+      <!-- Progress Bar -->
+      <div id="progress-wrapper" class="w-full max-w-md opacity-0 transition-opacity duration-300">
+        <div class="flex justify-between text-[11px] font-medium text-stone-500 mb-1">
+          <span id="progress-step-label">Deploying brand swarm...</span>
+          <span id="progress-percent" class="font-mono text-stone-800">0%</span>
+        </div>
+        <div class="w-full h-1.5 bg-stone-300/80 rounded-full overflow-hidden">
+          <div id="progress-bar-fill" class="h-full w-0 bg-gradient-to-r from-[#1C352D] via-[#C85A32] to-amber-500 rounded-full transition-all duration-300"></div>
+        </div>
+      </div>
+
+      <!-- Trigger Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button id="btn-deploy-swarm" type="button" class="group relative inline-flex items-center gap-2.5 px-6 py-3 rounded-xl font-semibold text-sm text-[#FAF6F0] bg-[#1C352D] hover:bg-[#152822] active:scale-[0.98] shadow-[0_10px_25px_-6px_rgba(28,53,45,0.45),inset_0_1px_0_rgba(255,255,255,0.18)] transition-all duration-200 cursor-pointer">
+          <svg class="w-4 h-4 text-amber-300 transition-transform duration-300 group-hover:rotate-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+          </svg>
+          <span id="btn-deploy-label">Infuse Brand &amp; Craft</span>
+        </button>
+
+        <button id="btn-reset" type="button" class="hidden inline-flex items-center gap-2 px-4 py-3 rounded-xl font-medium text-sm text-stone-700 bg-white hover:bg-stone-100 border border-stone-300 shadow-xs active:scale-[0.98] transition-all duration-200 cursor-pointer">
+          <svg class="w-4 h-4 text-stone-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Reset to Generic Template</span>
+        </button>
+      </div>
+
+      <!-- Collaborator Legend -->
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-[11px] text-stone-500 pt-0.5">
+        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#C85A32]"></span>Maya (Brand Director)</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#1C352D]"></span>Leo (UX Architect)</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#B45309]"></span>Aria (Editorial Type)</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#0F766E]"></span>Sam (Design Eng)</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="w-full text-center py-2.5 text-[11px] text-stone-400">
+    Try searching, filtering vibes, or clicking any journey inside the laptop screen before &amp; after transformation.
+  </footer>
+
+  <script>
+    /**
+     * =========================================================================
+     * TRAVEL JOURNEYS DATA MODEL (Powers both Generic & Branded Experiences)
+     * =========================================================================
+     */
+    const JOURNEYS = [
+      {
+        id: 'kyoto',
+        vibe: 'cultural',
+        season: 'autumn',
+        // Generic Template Data
+        genericTitle: 'Kyoto 7-Day Flight + Hotel Bundle',
+        genericSubtitle: 'Kyoto & Osaka, Japan · 4-Star Hotel',
+        genericTag: 'BESTSELLER · 24% OFF',
+        rating: '4.8',
+        reviews: '412',
+        oldPrice: '$2,499',
+        pricePerGuest: 1899,
+        // Branded Editorial Data
+        brandTitle: 'Kyoto & The Nakasendo Trail',
+        brandSubtitle: '7 Days · Slow Cultural Immersion',
+        brandTag: 'Autumn Foliage · Private Ryokan',
+        brandNote: 'Cedar tea houses, moss temples at dawn, and cedar-forest post towns.',
+        highlights: [
+          'Private morning meditation & matcha ceremony in Arashiyama',
+          'Two nights in a 19th-century cedar ryokan with thermal onsen',
+          'Guided walk along the historic Nakasendo postal trail'
+        ],
+        // Generic vs Branded Scenic Vector Artwork
+        genericArt: `
+          <div class="w-full h-full bg-gradient-to-tr from-blue-600 via-sky-400 to-indigo-300 relative overflow-hidden flex items-center justify-center">
+            <div class="w-16 h-16 rounded-full bg-white/20 blur-md absolute -top-3 -right-3"></div>
+            <svg class="w-10 h-10 text-white/85" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M4 18h16M6 18V9m4 9V9m4 9V9m4 9V9M3 9l9-6 9 6" />
+            </svg>
+          </div>
+        `,
+        brandedArt: `
+          <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice" class="w-full h-full block">
+            <defs>
+              <linearGradient id="kyotoSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F6D5B0"/>
+                <stop offset="65%" stop-color="#E89D72"/>
+                <stop offset="100%" stop-color="#C85A32"/>
+              </linearGradient>
+            </defs>
+            <rect width="320" height="130" fill="url(#kyotoSky)"/>
+            <circle cx="235" cy="44" r="22" fill="#FFF6E5" opacity="0.9"/>
+            <path d="M0 92 Q75 56 155 86 T320 74 L320 130 L0 130 Z" fill="#5A372C" opacity="0.55"/>
+            <path d="M0 105 Q110 78 210 98 T320 90 L320 130 L0 130 Z" fill="#2A1F1D"/>
+            <!-- Pagoda Silhouette -->
+            <g transform="translate(88, 34)" fill="#1C1917">
+              <rect x="17" y="14" width="6" height="58"/>
+              <path d="M8 22 L20 13 L32 22 Z"/>
+              <path d="M5 35 L20 26 L35 35 Z"/>
+              <path d="M2 48 L20 39 L38 48 Z"/>
+              <rect x="19" y="4" width="2" height="11"/>
+            </g>
+            <!-- Maple branch accent -->
+            <circle cx="32" cy="24" r="18" fill="#B83B24" opacity="0.85"/>
+            <circle cx="52" cy="16" r="14" fill="#D96B27" opacity="0.8"/>
+          </svg>
+        `
+      },
+      {
+        id: 'amalfi',
+        vibe: 'coastal',
+        season: 'spring',
+        genericTitle: 'Amalfi Coast 6-Night Summer Deal',
+        genericSubtitle: 'Positano & Capri, Italy · Breakfast Incl.',
+        genericTag: 'HOT DEAL · 18% OFF',
+        rating: '4.9',
+        reviews: '638',
+        oldPrice: '$2,750',
+        pricePerGuest: 2240,
+        brandTitle: 'Ravello & The Amalfi Groves',
+        brandSubtitle: '6 Days · Slow Coastal Living',
+        brandTag: 'Cliffside Villa · Private Wooden Riva',
+        brandNote: 'Terraced lemon orchards, hand-painted Vietri ceramics, and sunset sails.',
+        highlights: [
+          'Private wooden Riva boat charter along Positano & Li Galli coves',
+          'Long-table family lunch inside a centuries-old Ravello lemon grove',
+          'Stay in a sunlit limestone cliffside suite overlooking the Tyrrhenian'
+        ],
+        genericArt: `
+          <div class="w-full h-full bg-gradient-to-tr from-cyan-600 via-teal-400 to-blue-300 relative overflow-hidden flex items-center justify-center">
+            <div class="w-16 h-16 rounded-full bg-white/25 blur-md absolute -bottom-3 -left-3"></div>
+            <svg class="w-10 h-10 text-white/85" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          </div>
+        `,
+        brandedArt: `
+          <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice" class="w-full h-full block">
+            <defs>
+              <linearGradient id="amalfiSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#DCE8E2"/>
+                <stop offset="100%" stop-color="#F7E6CE"/>
+              </linearGradient>
+              <linearGradient id="amalfiSea" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#1C4E5A"/>
+                <stop offset="100%" stop-color="#2D6A73"/>
+              </linearGradient>
+            </defs>
+            <rect width="320" height="130" fill="url(#amalfiSky)"/>
+            <circle cx="72" cy="36" r="16" fill="#F4C97A" opacity="0.85"/>
+            <!-- Sea -->
+            <rect x="0" y="84" width="320" height="46" fill="url(#amalfiSea)"/>
+            <path d="M20 98 Q65 95 110 98" stroke="#FAF6F0" stroke-width="1.2" stroke-opacity="0.35" fill="none"/>
+            <path d="M135 110 Q185 107 235 110" stroke="#FAF6F0" stroke-width="1.2" stroke-opacity="0.3" fill="none"/>
+            <!-- Cliffside Terraces -->
+            <path d="M150 130 L175 44 L245 26 L320 18 L320 130 Z" fill="#3B523E"/>
+            <path d="M185 130 L215 58 L280 42 L320 38 L320 130 Z" fill="#253B2E"/>
+            <!-- Pastel Cliff Houses -->
+            <rect x="218" y="48" width="16" height="12" rx="1" fill="#F6E6D4"/>
+            <rect x="238" y="42" width="18" height="14" rx="1" fill="#E39D7B"/>
+            <rect x="204" y="62" width="15" height="11" rx="1" fill="#F2D194"/>
+            <rect x="260" y="36" width="17" height="13" rx="1" fill="#FAF6F0"/>
+          </svg>
+        `
+      },
+      {
+        id: 'patagonia',
+        vibe: 'alpine',
+        season: 'summer',
+        genericTitle: 'Patagonia 8-Day Trekking Package',
+        genericSubtitle: 'Torres del Paine, Chile · Guided Tour',
+        genericTag: 'LIMITED · 15% OFF',
+        rating: '4.9',
+        reviews: '295',
+        oldPrice: '$3,290',
+        pricePerGuest: 2790,
+        brandTitle: 'Patagonian Fjords & Granite Towers',
+        brandSubtitle: '8 Days · Expedition & Eco-Lodge',
+        brandTag: 'Small Group (Max 8) · Glacier Rail',
+        brandNote: 'Wind-sculpted granite spires, turquoise glacial lakes, and fireside estancias.',
+        highlights: [
+          'Sunrise trek to the base of Torres del Paine with local naturalist',
+          'Private catamaran crossing across Lago Grey past blue icebergs',
+          'Wood-fired Patagonian asado evenings at a remote lakeside estancia'
+        ],
+        genericArt: `
+          <div class="w-full h-full bg-gradient-to-tr from-indigo-700 via-blue-500 to-emerald-400 relative overflow-hidden flex items-center justify-center">
+            <div class="w-16 h-16 rounded-full bg-white/20 blur-md absolute -top-2 left-4"></div>
+            <svg class="w-10 h-10 text-white/85" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7" />
+            </svg>
+          </div>
+        `,
+        brandedArt: `
+          <svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice" class="w-full h-full block">
+            <defs>
+              <linearGradient id="patSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#CBD9D6"/>
+                <stop offset="100%" stop-color="#EFE9DF"/>
+              </linearGradient>
+            </defs>
+            <rect width="320" height="130" fill="url(#patSky)"/>
+            <!-- Granite Peaks -->
+            <polygon points="45,95 92,26 135,95" fill="#4A5D5E"/>
+            <polygon points="92,26 106,52 94,58 84,48" fill="#FAF6F0" opacity="0.85"/>
+            <polygon points="105,95 162,18 218,95" fill="#2E4244"/>
+            <polygon points="162,18 179,48 164,56 151,44" fill="#FAF6F0" opacity="0.9"/>
+            <polygon points="185,95 238,38 292,95" fill="#5A6E6D"/>
+            <!-- Glacial Lake -->
+            <rect x="0" y="92" width="320" height="38" fill="#2B5B61"/>
+            <path d="M0 104 Q90 98 180 105 T320 101 L320 130 L0 130 Z" fill="#1C352D"/>
+          </svg>
+        `
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * STATE & COLLABORATIVE SWARM ENGINE
+     * =========================================================================
+     */
+    const AGENTS = [
+      { id: 'maya', name: 'Maya · Brand',  color: '#C85A32', startX: -70, startY: 55 },
+      { id: 'leo',  name: 'Leo · UX',      color: '#1C352D', startX: 990, startY: 85 },
+      { id: 'aria', name: 'Aria · Type',   color: '#B45309', startX: -70, startY: 430 },
+      { id: 'sam',  name: 'Sam · Craft',   color: '#0F766E', startX: 990, startY: 450 }
+    ];
+
+    let isBranded = false;
+    let isTransforming = false;
+    let activeTimers = [];
+    let activeVibe = 'all';
+    let searchQuery = '';
+    let seasonFilter = 'any';
+    let guestCount = 2;
+    let savedIds = new Set();
+    let activeModalJourney = null;
+
+    // DOM References
+    const swarmLayer = document.getElementById('cursor-swarm-layer');
+    const travelViewport = document.getElementById('travel-viewport');
+    const laptopLid = document.getElementById('laptop-lid');
+    const packagesGrid = document.getElementById('packages-grid');
+    const btnDeploy = document.getElementById('btn-deploy-swarm');
+    const btnDeployLabel = document.getElementById('btn-deploy-label');
+    const btnReset = document.getElementById('btn-reset');
+    const progressWrapper = document.getElementById('progress-wrapper');
+    const progressFill = document.getElementById('progress-bar-fill');
+    const progressPercent = document.getElementById('progress-percent');
+    const progressStepLabel = document.getElementById('progress-step-label');
+    const screenToast = document.getElementById('screen-toast');
+    const screenToastText = document.getElementById('screen-toast-text');
+    const statusBadge = document.getElementById('status-badge');
+    const statusDot = document.getElementById('status-dot');
+    const statusText = document.getElementById('status-text');
+
+    const cursorNodes = {};
+
+    /**
+     * Render the 3 Travel Package Cards dynamically based on current filters & mode (Generic vs Branded)
+     */
+    function renderPackages() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = JOURNEYS.filter(item => {
+        const matchesVibe = activeVibe === 'all' || item.vibe === activeVibe;
+        const matchesSeason = seasonFilter === 'any' || item.season === seasonFilter;
+        const searchableText = `${item.genericTitle} ${item.genericSubtitle} ${item.brandTitle} ${item.brandSubtitle} ${item.brandNote}`.toLowerCase();
+        const matchesQuery = !q || searchableText.includes(q);
+        return matchesVibe && matchesSeason && matchesQuery;
+      });
+
+      const counter = document.getElementById('results-counter');
+      if (counter) {
+        counter.textContent = isBranded
+          ? `${filtered.length} curated ${filtered.length === 1 ? 'journey' : 'journeys'}`
+          : `Showing ${filtered.length} of ${JOURNEYS.length} packages`;
+      }
+
+      if (filtered.length === 0) {
+        packagesGrid.innerHTML = `
+          <div class="col-span-3 text-center py-8 px-4 rounded-xl border border-dashed ${isBranded ? 'border-[#1C352D]/20 bg-[#FFFDF9]' : 'border-slate-200 bg-slate-50'}">
+            <p class="text-xs font-semibold ${isBranded ? 'text-[#1C352D]' : 'text-slate-700'}">No matching journeys found for "${searchQuery}"</p>
+            <button type="button" id="btn-reset-filters-inline" class="mt-2 text-xs underline ${isBranded ? 'text-[#C85A32]' : 'text-blue-600'} cursor-pointer">Show all destinations</button>
+          </div>
+        `;
+        const inlineReset = document.getElementById('btn-reset-filters-inline');
+        if (inlineReset) {
+          inlineReset.addEventListener('click', () => {
+            searchQuery = '';
+            activeVibe = 'all';
+            seasonFilter = 'any';
+            document.getElementById('input-destination').value = '';
+            document.getElementById('select-season').value = 'any';
+            document.getElementById('btn-clear-search').classList.add('hidden');
+            syncVibeChipStyles();
+            renderPackages();
+          });
+        }
+        return;
+      }
+
+      packagesGrid.innerHTML = filtered.map(j => {
+        const isSaved = savedIds.has(j.id);
+        const formattedPrice = `$${j.pricePerGuest.toLocaleString()}`;
+
+        if (!isBranded) {
+          // GENERIC AI TEMPLATE CARD
+          return `
+            <article class="package-card flex flex-col justify-between">
+              <div>
+                <div class="h-24 relative">
+                  ${j.genericArt}
+                  <span class="absolute top-2 left-2 bg-amber-400 text-slate-950 text-[9px] font-bold px-1.5 py-0.5 rounded">
+                    ${j.genericTag}
+                  </span>
+                  <button type="button" data-save-id="${j.id}" class="btn-save-card absolute top-2 right-2 w-6 h-6 rounded-full bg-white/90 text-slate-700 hover:text-rose-500 flex items-center justify-center text-xs shadow-xs cursor-pointer" title="Save deal">
+                    ${isSaved ? '♥' : '♡'}
+                  </button>
+                </div>
+                <div class="p-3">
+                  <div class="flex items-center justify-between text-[10px] text-slate-500 mb-1">
+                    <span class="truncate">${j.genericSubtitle}</span>
+                    <span class="font-semibold text-amber-600 shrink-0 ml-1">${j.rating} ★ (${j.reviews})</span>
+                  </div>
+                  <h3 class="font-bold text-xs text-slate-900 leading-snug line-clamp-1">${j.genericTitle}</h3>
+                </div>
+              </div>
+              <div class="px-3 pb-3 pt-1 flex items-center justify-between border-t border-slate-100">
+                <div>
+                  <span class="text-[10px] text-slate-400 line-through mr-1">${j.oldPrice}</span>
+                  <span class="text-sm font-bold text-slate-900">${formattedPrice}</span>
+                  <span class="text-[9px] text-slate-400 block">/person</span>
+                </div>
+                <button type="button" data-open-id="${j.id}" class="card-cta-btn cursor-pointer">Book Now</button>
+              </div>
+            </article>
+          `;
+        } else {
+          // BRANDED EDITORIAL CARD ("Solstice & Roam")
+          return `
+            <article class="package-card flex flex-col justify-between">
+              <div>
+                <div class="h-24 relative overflow-hidden">
+                  ${j.brandedArt}
+                  <span class="absolute bottom-2 left-2.5 bg-[#FAF6F0]/92 backdrop-blur-xs text-[#1C352D] text-[9px] font-semibold px-2 py-0.5 rounded-full shadow-2xs">
+                    ${j.brandTag}
+                  </span>
+                  <button type="button" data-save-id="${j.id}" class="btn-save-card absolute top-2 right-2.5 w-6 h-6 rounded-full bg-[#FAF6F0]/90 text-[#1C352D] hover:text-[#C85A32] flex items-center justify-center text-xs shadow-2xs cursor-pointer" title="Save to shortlist">
+                    ${isSaved ? '♥' : '♡'}
+                  </button>
+                </div>
+                <div class="p-3">
+                  <div class="text-[10px] font-semibold uppercase tracking-wider text-[#C85A32] mb-0.5">
+                    ${j.brandSubtitle}
+                  </div>
+                  <h3 class="brand-serif font-semibold text-sm text-[#1C352D] leading-snug">${j.brandTitle}</h3>
+                  <p class="text-[11px] text-[#4A5D56] mt-1 line-clamp-2 leading-relaxed">${j.brandNote}</p>
+                </div>
+              </div>
+              <div class="px-3 pb-3 pt-2 flex items-center justify-between border-t border-[#1C352D]/8">
+                <div>
+                  <span class="text-[9px] uppercase tracking-wider text-[#6B7C75] block">All-inclusive</span>
+                  <span class="text-sm font-bold text-[#1C352D] tabular-nums">${formattedPrice}</span>
+                  <span class="text-[10px] text-[#6B7C75]"> /guest</span>
+                </div>
+                <button type="button" data-open-id="${j.id}" class="card-cta-btn cursor-pointer">Explore →</button>
+              </div>
+            </article>
+          `;
+        }
+      }).join('');
+
+      // Attach interactive listeners to rendered cards
+      packagesGrid.querySelectorAll('.btn-save-card').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.saveId;
+          if (savedIds.has(id)) {
+            savedIds.delete(id);
+            showScreenToast('Removed from saved journeys');
+          } else {
+            savedIds.add(id);
+            showScreenToast('Saved to your trip shortlist');
+          }
+          document.getElementById('saved-count-label').textContent = `Saved (${savedIds.size})`;
+          renderPackages();
+          schedule(hideScreenToast, 1800);
+        });
+      });
+
+      packagesGrid.querySelectorAll('[data-open-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openItineraryModal(btn.dataset.openId);
+        });
+      });
+    }
+
+    /**
+     * Interactive Itinerary Modal (Works in both Generic & Branded States)
+     */
+    function openItineraryModal(journeyId) {
+      const j = JOURNEYS.find(item => item.id === journeyId);
+      if (!j) return;
+      activeModalJourney = j;
+
+      const modal = document.getElementById('itinerary-modal');
+      const card = document.getElementById('itinerary-modal-card');
+      const artHeader = document.getElementById('modal-art-header');
+      const badge = document.getElementById('modal-badge');
+      const title = document.getElementById('modal-title');
+      const desc = document.getElementById('modal-desc');
+      const highlights = document.getElementById('modal-highlights');
+      const totalEl = document.getElementById('modal-total-price');
+      const guestsNote = document.getElementById('modal-guests-note');
+      const confirmBtn = document.getElementById('btn-confirm-hold');
+
+      const total = j.pricePerGuest * guestCount;
+      guestsNote.textContent = `${guestCount} ${guestCount === 1 ? 'Adult' : 'Adults'}`;
+      totalEl.textContent = `$${total.toLocaleString()}`;
+
+      if (!isBranded) {
+        card.className = 'bg-white w-full max-w-md rounded-xl shadow-2xl border border-slate-200 overflow-hidden';
+        artHeader.innerHTML = `
+          <div class="absolute inset-0">${j.genericArt}</div>
+          <button id="btn-close-modal-inner" type="button" class="absolute top-3 right-3 z-10 w-7 h-7 rounded-full bg-black/40 hover:bg-black/60 text-white text-xs flex items-center justify-center cursor-pointer">✕</button>
+          <div class="relative z-10">
+            <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-white/20 backdrop-blur-xs">${j.genericTag}</span>
+            <h3 class="text-base font-bold leading-tight mt-1">${j.genericTitle}</h3>
+          </div>
+        `;
+        desc.textContent = j.genericSubtitle + ' — Includes round-trip economy flights, daily breakfast, and instant e-voucher confirmation.';
+        highlights.className = 'bg-slate-50 rounded-lg p-3 space-y-1.5 text-xs text-slate-700';
+        confirmBtn.className = 'px-4 py-2 rounded-lg text-xs font-semibold bg-blue-600 text-white hover:bg-blue-700 transition-all cursor-pointer';
+        confirmBtn.textContent = 'Confirm Booking';
+      } else {
+        card.className = 'bg-[#FAF6F0] w-full max-w-md rounded-2xl shadow-2xl border border-[#1C352D]/15 overflow-hidden text-[#1C352D]';
+        artHeader.innerHTML = `
+          <div class="absolute inset-0">${j.brandedArt}</div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"></div>
+          <button id="btn-close-modal-inner" type="button" class="absolute top-3 right-3 z-10 w-7 h-7 rounded-full bg-black/40 hover:bg-black/60 text-white text-xs flex items-center justify-center cursor-pointer">✕</button>
+          <div class="relative z-10">
+            <span class="text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-[#FAF6F0]/90 text-[#1C352D]">${j.brandSubtitle}</span>
+            <h3 class="brand-serif text-lg font-bold leading-tight mt-1.5 text-[#FAF6F0]">${j.brandTitle}</h3>
+          </div>
+        `;
+        desc.textContent = j.brandNote;
+        highlights.className = 'bg-[#F2ECE1] rounded-xl p-3 space-y-1.5 text-xs text-[#1C352D]';
+        confirmBtn.className = 'px-4 py-2 rounded-full text-xs font-semibold bg-[#C85A32] text-[#FAF6F0] hover:bg-[#B24B26] transition-all cursor-pointer';
+        confirmBtn.textContent = 'Request Private Dossier';
+      }
+
+      highlights.innerHTML = j.highlights.map(h => `
+        <div class="flex items-start gap-2">
+          <span class="${isBranded ? 'text-[#C85A32]' : 'text-blue-600'} font-bold">•</span>
+          <span>${h}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('btn-close-modal-inner').addEventListener('click', closeItineraryModal);
+      modal.classList.remove('hidden');
+    }
+
+    function closeItineraryModal() {
+      document.getElementById('itinerary-modal').classList.add('hidden');
+      activeModalJourney = null;
+    }
+
+    function syncVibeChipStyles() {
+      document.querySelectorAll('#vibe-chips-bar .vibe-chip').forEach(chip => {
+        if (chip.dataset.vibe === activeVibe) {
+          chip.classList.add('active-vibe');
+        } else {
+          chip.classList.remove('active-vibe');
+        }
+      });
+    }
+
+    /**
+     * =========================================================================
+     * COLLABORATIVE CURSOR SWARM ENGINE
+     * =========================================================================
+     */
+    function initCursors() {
+      swarmLayer.innerHTML = '';
+      AGENTS.forEach(agent => {
+        const el = document.createElement('div');
+        el.className = 'swarm-cursor opacity-0';
+        el.style.transform = `translate(${agent.startX}px, ${agent.startY}px)`;
+        el.innerHTML = `
+          <div class="relative">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M4.5 3.5L19.5 11.2L12.3 13.4L9.2 20.3L4.5 3.5Z" fill="${agent.color}" stroke="#ffffff" stroke-width="1.75" stroke-linejoin="round"/>
+            </svg>
+            <div class="ml-3.5 -mt-1 px-2 py-0.5 rounded-md text-[10px] font-semibold text-white whitespace-nowrap shadow-md flex items-center gap-1" style="background-color: ${agent.color};">
+              <span>${agent.name}</span>
+              <span class="cursor-action-tag opacity-85 font-normal hidden sm:inline"></span>
+            </div>
+          </div>
+        `;
+        swarmLayer.appendChild(el);
+        cursorNodes[agent.id] = el;
+      });
+    }
+
+    function moveCursorToElement(agentId, targetSelector, actionText = '', offsetX = 0, offsetY = 0) {
+      const cursor = cursorNodes[agentId];
+      const target = typeof targetSelector === 'string' ? document.querySelector(targetSelector) : targetSelector;
+      if (!cursor || !target) return;
+
+      const viewportRect = travelViewport.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+
+      const x = (targetRect.left - viewportRect.left) + (targetRect.width * 0.45) + offsetX;
+      const y = (targetRect.top - viewportRect.top) + (targetRect.height * 0.45) + offsetY;
+
+      cursor.classList.remove('opacity-0');
+      cursor.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+
+      const tagEl = cursor.querySelector('.cursor-action-tag');
+      if (tagEl) {
+        tagEl.textContent = actionText ? `· ${actionText}` : '';
+      }
+    }
+
+    function selectAndClickElement(agentId, targetSelector, duration = 680) {
+      const agent = AGENTS.find(a => a.id === agentId);
+      const cursor = cursorNodes[agentId];
+      const target = typeof targetSelector === 'string' ? document.querySelector(targetSelector) : targetSelector;
+      if (!agent || !cursor || !target) return;
+
+      cursor.classList.add('clicking');
+      setTimeout(() => cursor.classList.remove('clicking'), 160);
+
+      const viewportRect = travelViewport.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+      const ripple = document.createElement('div');
+      ripple.className = 'click-ripple';
+      ripple.style.color = agent.color;
+      ripple.style.left = `${(targetRect.left - viewportRect.left) + (targetRect.width * 0.45)}px`;
+      ripple.style.top = `${(targetRect.top - viewportRect.top) + (targetRect.height * 0.45)}px`;
+      swarmLayer.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+
+      target.style.setProperty('--sel-color', agent.color);
+      target.classList.add('selection-highlight');
+      target.setAttribute('data-editor', agent.name);
+
+      const handles = document.createElement('div');
+      handles.className = 'selection-handles';
+      handles.style.setProperty('--sel-color', agent.color);
+      handles.innerHTML = '<span></span><span></span><span></span><span></span>';
+      target.appendChild(handles);
+
+      setTimeout(() => {
+        target.classList.remove('selection-highlight');
+        target.removeAttribute('data-editor');
+        if (handles.parentNode) handles.remove();
+      }, duration);
+    }
+
+    function showScreenToast(msg) {
+      screenToastText.textContent = msg;
+      screenToast.classList.remove('opacity-0', 'translate-y-2');
+    }
+
+    function hideScreenToast() {
+      screenToast.classList.add('opacity-0', 'translate-y-2');
+    }
+
+    function updateProgress(pct, label) {
+      progressFill.style.width = `${pct}%`;
+      progressPercent.textContent = `${pct}%`;
+      if (label) progressStepLabel.textContent = label;
+    }
+
+    function schedule(fn, delay) {
+      const id = setTimeout(fn, delay);
+      activeTimers.push(id);
+      return id;
+    }
+
+    /**
+     * =========================================================================
+     * STEP-BY-STEP BRAND & UX TRANSFORMATION CHOREOGRAPHY (3.8s)
+     * =========================================================================
+     */
+    function runBrandTransformation() {
+      if (isTransforming || isBranded) return;
+      isTransforming = true;
+      closeItineraryModal();
+
+      btnDeploy.disabled = true;
+      btnDeploy.classList.add('opacity-70', 'cursor-not-allowed');
+      btnDeployLabel.textContent = 'Infusing Brand & Craft...';
+      progressWrapper.classList.remove('opacity-0');
+      updateProgress(8, 'Dispatching brand & UX swarm...');
+      showScreenToast('4 collaborators entered the canvas');
+
+      // WAVE 1 (150ms): Swarm flies in and locks onto Navbar, Hero, Search, Cards
+      schedule(() => {
+        moveCursorToElement('maya', '#site-navbar', 'Brand identity');
+        moveCursorToElement('aria', '#hero-headline', 'Editorial serif');
+        moveCursorToElement('leo', '#search-widget', 'Concierge UX');
+        moveCursorToElement('sam', '#packages-grid', 'Custom art & pacing');
+        updateProgress(22, 'Replacing generic blue SaaS palette with warm limestone...');
+      }, 150);
+
+      // WAVE 2 (680ms): Brand Identity, Navigation & Warm Limestone Surface (Maya)
+      schedule(() => {
+        selectAndClickElement('maya', '#site-navbar', 750);
+        showScreenToast('Maya: Establishing Solstice & Roam identity & warm palette');
+
+        travelViewport.classList.add('branded-shell');
+        laptopLid.classList.add('is-branded');
+
+        document.getElementById('browser-bar').className = 'bg-[#EFE9DF] border-b border-[#1C352D]/10 px-3 py-1.5 flex items-center justify-between shrink-0 transition-colors duration-500';
+        document.getElementById('browser-url-pill').className = 'bg-[#FAF6F0] border border-[#1C352D]/12 rounded-md px-3 py-0.5 text-[10px] sm:text-[11px] text-[#4A5D56] font-medium flex items-center gap-1.5';
+        document.getElementById('browser-url-text').textContent = 'solsticeandroam.com';
+
+        const navbar = document.getElementById('site-navbar');
+        navbar.classList.add('branded-nav');
+
+        const logoIcon = document.getElementById('brand-logo-icon');
+        logoIcon.className = 'w-7 h-7 rounded-full bg-[#1C352D] text-[#FAF6F0] flex items-center justify-center transition-all duration-500';
+        document.getElementById('logo-svg-generic').classList.add('hidden');
+        document.getElementById('logo-svg-branded').classList.remove('hidden');
+
+        const brandName = document.getElementById('brand-name');
+        brandName.textContent = 'Solstice & Roam';
+        brandName.className = 'brand-serif font-bold text-base sm:text-lg tracking-tight text-[#1C352D] transition-all duration-500';
+
+        const brandTag = document.getElementById('brand-tagline');
+        brandTag.textContent = 'Slow Travel House';
+        brandTag.className = 'hidden sm:inline-block ml-2 text-[11px] italic brand-serif text-[#C85A32]';
+
+        const navLinks = document.querySelectorAll('#nav-links-group .nav-filter-link');
+        const newNavCopy = ['All Journeys', 'Coastal', 'Cultural'];
+        navLinks.forEach((link, idx) => {
+          link.textContent = newNavCopy[idx];
+          link.className = 'nav-filter-link text-[#1C352D]/80 hover:text-[#C85A32] transition-colors cursor-pointer';
+        });
+
+        const savedBtn = document.getElementById('btn-saved-trips');
+        savedBtn.className = 'text-xs font-medium px-3 py-1.5 rounded-full border border-[#1C352D]/15 bg-[#FFFDF9] text-[#1C352D] hover:border-[#C85A32] transition-all flex items-center gap-1.5 cursor-pointer';
+
+        updateProgress(44, 'Crafting editorial typography & hero storytelling...');
+      }, 680);
+
+      // WAVE 3 (1320ms): Editorial Hero Typography & Storytelling (Aria)
+      schedule(() => {
+        selectAndClickElement('aria', '#hero-headline', 750);
+        showScreenToast('Aria: Pairing Fraunces display serif with warm human voice');
+
+        const hero = document.getElementById('hero-section');
+        hero.classList.add('branded-hero');
+
+        const eyebrow = document.getElementById('hero-eyebrow');
+        eyebrow.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-[#C85A32]"></span> Autumn &amp; Spring 2026 Collection`;
+        eyebrow.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-[#C85A32] bg-[#C85A32]/10 px-3 py-0.5 rounded-full';
+
+        const trustNote = document.getElementById('hero-trust-note');
+        trustNote.textContent = 'Handcrafted itineraries · Local hosts · Zero hidden fees';
+        trustNote.className = 'text-[11px] text-[#4A5D56] italic';
+
+        const headline = document.getElementById('hero-headline');
+        headline.textContent = 'Journeys shaped around how you want to feel.';
+        headline.className = 'brand-serif text-xl sm:text-[26px] font-semibold tracking-tight text-[#1C352D] leading-snug';
+
+        const subheadline = document.getElementById('hero-subheadline');
+        subheadline.textContent = 'Unrushed stays, small-batch local guides, and effortless planning—tailored to your pace.';
+        subheadline.className = 'text-xs sm:text-[13px] text-[#4A5D56] mt-1 max-w-2xl';
+
+        updateProgress(66, 'Refining search bar into an intuitive travel concierge...');
+      }, 1320);
+
+      // WAVE 4 (1980ms): Intuitive Search Concierge & Mood Pills (Leo)
+      schedule(() => {
+        selectAndClickElement('leo', '#search-widget', 750);
+        showScreenToast('Leo: Transforming rigid search form into intuitive concierge');
+
+        const searchWidget = document.getElementById('search-widget');
+        searchWidget.classList.add('branded-search');
+
+        document.getElementById('search-pin-icon').className = 'w-4 h-4 text-[#C85A32] shrink-0';
+        document.getElementById('search-cal-icon').className = 'w-4 h-4 text-[#1C352D]/70 shrink-0';
+
+        document.getElementById('label-dest').textContent = 'Where to next?';
+        document.getElementById('label-dest').className = 'block text-[10px] font-semibold text-[#6B7C75]';
+        document.getElementById('input-destination').placeholder = 'Kyoto, Amalfi coast, Patagonia...';
+
+        document.getElementById('label-dates').textContent = 'Season';
+        document.getElementById('label-dates').className = 'block text-[10px] font-semibold text-[#6B7C75]';
+
+        document.getElementById('label-guests').textContent = 'Travelers';
+        document.getElementById('label-guests').className = 'block text-[10px] font-semibold text-[#6B7C75]';
+
+        document.getElementById('search-btn-text').textContent = 'Find Journeys';
+
+        // Update Vibe Chips to Mood-led Pills
+        document.getElementById('vibe-prompt-label').textContent = 'Travel mood:';
+        document.getElementById('vibe-prompt-label').className = 'text-[11px] font-medium text-[#4A5D56] mr-1';
+
+        const chipLabels = {
+          all: 'All Journeys',
+          cultural: 'Slow Cultural',
+          coastal: 'Sunlit Coastal',
+          alpine: 'Alpine & Fjords'
+        };
+        document.querySelectorAll('#vibe-chips-bar .vibe-chip').forEach(chip => {
+          const v = chip.dataset.vibe;
+          if (chipLabels[v]) chip.textContent = chipLabels[v];
+        });
+
+        updateProgress(86, 'Illustrating bespoke scenic journey cards...');
+      }, 1980);
+
+      // WAVE 5 (2650ms): Bespoke Scenic Cards & Transparent Pricing (Sam)
+      schedule(() => {
+        selectAndClickElement('sam', '#packages-grid', 750);
+        showScreenToast('Sam: Replacing stock gradients & fake strikethroughs with curated art');
+
+        isBranded = true;
+        packagesGrid.classList.add('branded-cards');
+
+        const pkgHeading = document.getElementById('packages-heading');
+        pkgHeading.textContent = 'Curated Seasonal Journeys';
+        pkgHeading.className = 'brand-serif text-base sm:text-lg font-semibold text-[#1C352D]';
+
+        const pkgSub = document.getElementById('packages-subheading');
+        pkgSub.textContent = 'Transparent all-inclusive pricing with private local hosts';
+        pkgSub.className = 'text-[11px] text-[#4A5D56]';
+
+        const counter = document.getElementById('results-counter');
+        counter.className = 'text-[11px] font-medium text-[#1C352D] bg-[#1C352D]/8 px-3 py-1 rounded-full';
+
+        renderPackages();
+        updateProgress(100, 'Brand & UX transformation complete!');
+      }, 2650);
+
+      // WAVE 6 (3450ms): Swarm exits & leaves interactive branded website ready
+      schedule(() => {
+        AGENTS.forEach(agent => {
+          const cursor = cursorNodes[agent.id];
+          if (cursor) {
+            cursor.style.transform = `translate(${agent.startX}px, ${agent.startY}px)`;
+            cursor.classList.add('opacity-0');
+          }
+        });
+
+        showScreenToast('✨ Solstice & Roam is live — try searching or opening a journey');
+        schedule(hideScreenToast, 2800);
+
+        statusBadge.className = 'inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-medium bg-[#1C352D]/10 border border-[#1C352D]/25 text-[#1C352D] transition-all duration-500';
+        statusDot.className = 'w-2 h-2 rounded-full bg-[#C85A32]';
+        statusText.textContent = 'Solstice & Roam — Brand-Led & Effortlessly Intuitive';
+
+        isTransforming = false;
+        btnDeploy.classList.add('hidden');
+        btnReset.classList.remove('hidden');
+
+        schedule(() => {
+          progressWrapper.classList.add('opacity-0');
+        }, 1200);
+      }, 3450);
+    }
+
+    /**
+     * =========================================================================
+     * RESET TO GENERIC AI TEMPLATE ("AeroTrip.ai")
+     * =========================================================================
+     */
+    function resetToGeneric() {
+      activeTimers.forEach(clearTimeout);
+      activeTimers = [];
+      isTransforming = false;
+      isBranded = false;
+      closeItineraryModal();
+
+      travelViewport.classList.remove('branded-shell');
+      laptopLid.classList.remove('is-branded');
+
+      document.getElementById('browser-bar').className = 'bg-slate-100 border-b border-slate-200/90 px-3 py-1.5 flex items-center justify-between shrink-0 transition-colors duration-500';
+      document.getElementById('browser-url-pill').className = 'bg-white/90 border border-slate-200/80 rounded-md px-3 py-0.5 text-[10px] sm:text-[11px] text-slate-500 font-medium flex items-center gap-1.5 shadow-2xs';
+      document.getElementById('browser-url-text').textContent = 'aerotrip-ai-booking.app';
+
+      document.getElementById('site-navbar').classList.remove('branded-nav');
+      document.getElementById('brand-logo-icon').className = 'w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center transition-all duration-500 shadow-xs';
+      document.getElementById('logo-svg-generic').classList.remove('hidden');
+      document.getElementById('logo-svg-branded').classList.add('hidden');
+
+      const brandName = document.getElementById('brand-name');
+      brandName.textContent = 'AeroTrip.ai';
+      brandName.className = 'font-bold text-sm sm:text-base tracking-tight text-slate-900 transition-all duration-500';
+
+      const brandTag = document.getElementById('brand-tagline');
+      brandTag.textContent = 'Smart Travel Engine';
+      brandTag.className = 'hidden sm:inline-block ml-2 text-[11px] text-slate-400 font-normal';
+
+      const genericNavCopy = ['Destinations', 'Packages', 'Deals'];
+      document.querySelectorAll('#nav-links-group .nav-filter-link').forEach((link, idx) => {
+        link.textContent = genericNavCopy[idx];
+        link.className = 'nav-filter-link hover:text-blue-600 transition-colors cursor-pointer';
+      });
+
+      document.getElementById('btn-saved-trips').className = 'text-xs font-medium px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 transition-all flex items-center gap-1.5 cursor-pointer';
+
+      // Hero
+      document.getElementById('hero-section').classList.remove('branded-hero');
+      const eyebrow = document.getElementById('hero-eyebrow');
+      eyebrow.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span> AI-Powered Trip Planner`;
+      eyebrow.className = 'inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-blue-600 bg-blue-100/70 px-2.5 py-0.5 rounded-md';
+
+      const trustNote = document.getElementById('hero-trust-note');
+      trustNote.textContent = 'Compare 500+ airlines & hotels instantly';
+      trustNote.className = 'text-[11px] text-slate-500';
+
+      const headline = document.getElementById('hero-headline');
+      headline.textContent = 'Explore The World With AI Travel Deals';
+      headline.className = 'text-xl sm:text-2xl font-bold tracking-tight text-slate-900 leading-tight';
+
+      const subheadline = document.getElementById('hero-subheadline');
+      subheadline.textContent = 'Search flights, hotels, and curated vacation packages in seconds with automated price optimization.';
+      subheadline.className = 'text-xs sm:text-[13px] text-slate-600 mt-1 max-w-2xl';
+
+      // Search
+      document.getElementById('search-widget').classList.remove('branded-search');
+      document.getElementById('search-pin-icon').className = 'w-4 h-4 text-blue-600 shrink-0';
+      document.getElementById('search-cal-icon').className = 'w-4 h-4 text-slate-500 shrink-0';
+
+      document.getElementById('label-dest').textContent = 'Destination';
+      document.getElementById('label-dest').className = 'block text-[10px] font-semibold uppercase tracking-wider text-slate-400';
+      document.getElementById('input-destination').placeholder = 'e.g. Kyoto, Amalfi, Patagonia...';
+
+      document.getElementById('label-dates').textContent = 'Dates';
+      document.getElementById('label-dates').className = 'block text-[10px] font-semibold uppercase tracking-wider text-slate-400';
+
+      document.getElementById('label-guests').textContent = 'Guests';
+      document.getElementById('label-guests').className = 'block text-[10px] font-semibold uppercase tracking-wider text-slate-400';
+
+      document.getElementById('search-btn-text').textContent = 'Search Deals';
+
+      document.getElementById('vibe-prompt-label').textContent = 'Popular filters:';
+      document.getElementById('vibe-prompt-label').className = 'text-[11px] font-medium text-slate-500 mr-1';
+
+      const genericChips = {
+        all: 'All Packages',
+        cultural: 'Cultural & Heritage',
+        coastal: 'Coastal & Sea',
+        alpine: 'Mountain & Rail'
+      };
+      document.querySelectorAll('#vibe-chips-bar .vibe-chip').forEach(chip => {
+        const v = chip.dataset.vibe;
+        if (genericChips[v]) chip.textContent = genericChips[v];
+      });
+
+      // Packages
+      packagesGrid.classList.remove('branded-cards');
+      const pkgHeading = document.getElementById('packages-heading');
+      pkgHeading.textContent = 'Recommended Travel Packages';
+      pkgHeading.className = 'text-sm sm:text-base font-bold text-slate-900';
+
+      const pkgSub = document.getElementById('packages-subheading');
+      pkgSub.textContent = 'Top-rated bundles selected by our recommendation algorithm';
+      pkgSub.className = 'text-[11px] text-slate-500';
+
+      document.getElementById('results-counter').className = 'text-[11px] font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full';
+
+      renderPackages();
+      hideScreenToast();
+      initCursors();
+      updateProgress(0, '');
+      progressWrapper.classList.add('opacity-0');
+
+      statusBadge.className = 'inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-medium bg-blue-500/10 border border-blue-500/25 text-blue-700 transition-all duration-500';
+      statusDot.className = 'w-2 h-2 rounded-full bg-blue-500 animate-pulse';
+      statusText.textContent = 'Generic AI Travel Template — Functional, Zero Soul';
+
+      btnReset.classList.add('hidden');
+      btnDeploy.classList.remove('hidden', 'opacity-70', 'cursor-not-allowed');
+      btnDeploy.disabled = false;
+      btnDeployLabel.textContent = 'Infuse Brand & Craft';
+    }
+
+    /**
+     * =========================================================================
+     * INITIALIZE ALL INTERACTIVE TRAVEL SITE CONTROLS
+     * =========================================================================
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      initCursors();
+      renderPackages();
+
+      // Primary Swarm Trigger & Reset
+      btnDeploy.addEventListener('click', runBrandTransformation);
+      btnReset.addEventListener('click', resetToGeneric);
+
+      // Search Input Live Filtering
+      const inputDest = document.getElementById('input-destination');
+      const btnClearSearch = document.getElementById('btn-clear-search');
+      inputDest.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        btnClearSearch.classList.toggle('hidden', !searchQuery);
+        renderPackages();
+      });
+
+      btnClearSearch.addEventListener('click', () => {
+        searchQuery = '';
+        inputDest.value = '';
+        btnClearSearch.classList.add('hidden');
+        renderPackages();
+      });
+
+      // Season Dropdown
+      document.getElementById('select-season').addEventListener('change', (e) => {
+        seasonFilter = e.target.value;
+        renderPackages();
+      });
+
+      // Guest Counter Stepper
+      const guestDisplay = document.getElementById('guest-count-display');
+      document.getElementById('btn-guest-minus').addEventListener('click', () => {
+        if (guestCount > 1) {
+          guestCount--;
+          guestDisplay.textContent = `${guestCount} ${guestCount === 1 ? 'Adult' : 'Adults'}`;
+        }
+      });
+      document.getElementById('btn-guest-plus').addEventListener('click', () => {
+        if (guestCount < 8) {
+          guestCount++;
+          guestDisplay.textContent = `${guestCount} Adults`;
+        }
+      });
+
+      // Search Submit Button
+      document.getElementById('btn-search-submit').addEventListener('click', () => {
+        renderPackages();
+        showScreenToast(isBranded
+          ? `Showing curated journeys for ${guestCount} ${guestCount === 1 ? 'guest' : 'guests'}`
+          : `Updated deals for ${guestCount} ${guestCount === 1 ? 'adult' : 'adults'}`
+        );
+        schedule(hideScreenToast, 2000);
+      });
+
+      // Vibe / Mood Chips
+      document.querySelectorAll('#vibe-chips-bar .vibe-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          activeVibe = chip.dataset.vibe;
+          syncVibeChipStyles();
+          renderPackages();
+        });
+      });
+
+      // Top Nav Quick Filters
+      document.querySelectorAll('#nav-links-group .nav-filter-link').forEach(link => {
+        link.addEventListener('click', () => {
+          activeVibe = link.dataset.filter;
+          syncVibeChipStyles();
+          renderPackages();
+        });
+      });
+
+      // Saved Trips Button
+      document.getElementById('btn-saved-trips').addEventListener('click', () => {
+        showScreenToast(savedIds.size === 0
+          ? 'Tap ♡ on any journey card to shortlist it'
+          : `You have ${savedIds.size} saved ${savedIds.size === 1 ? 'journey' : 'journeys'}`
+        );
+        schedule(hideScreenToast, 2200);
+      });
+
+      // Modal Confirm Action
+      document.getElementById('btn-confirm-hold').addEventListener('click', () => {
+        const title = activeModalJourney ? (isBranded ? activeModalJourney.brandTitle : activeModalJourney.genericTitle) : 'Trip';
+        closeItineraryModal();
+        showScreenToast(isBranded
+          ? `✓ Private dossier requested for ${title}`
+          : `✓ Hold placed on ${title}`
+        );
+        schedule(hideScreenToast, 2600);
+      });
+
+      // Close Modal on Backdrop Click
+      document.getElementById('itinerary-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'itinerary-modal') closeItineraryModal();
+      });
+    });
+  </script>
+</body>
+</html>
