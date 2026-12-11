@@ -1438,10 +1438,6 @@ const HeroAndTunnelExperience: React.FC = () => {
           }}
         >
           <div className="max-w-2xl">
-            <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#A3A3A3] sm:mb-8">
-              Silver Disc <span className="mx-2 text-[#555]">/</span> Meancore
-            </p>
-
             <h1 className="text-[clamp(3.5rem,8vw,7.5rem)] font-bold leading-[0.91] tracking-[-0.075em] text-white">
               <span className="block">Run the business.</span>
               <span className="mt-1 block text-[#929292]">Not after it.</span>
@@ -1451,28 +1447,49 @@ const HeroAndTunnelExperience: React.FC = () => {
               Make your brand mean something.
             </p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-3 sm:mt-12 sm:gap-4">
+            <div className="mt-12 flex flex-wrap items-start gap-10 sm:mt-14 sm:gap-14">
               <a
                 href="#work"
-                className="group inline-flex min-h-[76px] items-center gap-4 border border-[#777] bg-[#111] px-3 py-3 text-left text-white transition-colors hover:border-white hover:bg-[#191919] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                onClick={(event) => {
+                  event.preventDefault();
+                  const dial = event.currentTarget.querySelector('[data-dial]') as HTMLElement | null;
+                  if (dial) dial.style.transform = 'rotate(720deg)';
+                  window.setTimeout(() => { window.location.hash = 'work'; }, 420);
+                }}
+                className="group flex w-[104px] flex-col items-center gap-4 text-center text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 aria-label="Explore the work"
               >
-                <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#8A8A8A] bg-[radial-gradient(circle_at_35%_30%,#555,#222_55%,#111)] shadow-[inset_0_1px_2px_rgba(255,255,255,0.2),0_2px_8px_rgba(0,0,0,0.6)] transition-transform duration-500 group-hover:rotate-[32deg]">
-                  <span className="absolute left-1/2 top-[5px] h-3 w-[2px] -translate-x-1/2 bg-white shadow-[0_0_5px_rgba(255,255,255,0.6)]" />
-                  <span className="h-2 w-2 rounded-full border border-white/70 bg-[#777]" />
+                <span className="relative flex h-[88px] w-[88px] items-center justify-center rounded-full border border-[#777] bg-[radial-gradient(circle_at_32%_25%,#777_0%,#3b3b3b_18%,#171717_58%,#090909_100%)] shadow-[inset_0_2px_3px_rgba(255,255,255,0.28),inset_0_-5px_9px_rgba(0,0,0,0.9),0_8px_18px_rgba(0,0,0,0.65)] transition-[filter] duration-200 group-hover:brightness-125">
+                  <span className="absolute inset-[5px] rounded-full border border-white/10" />
+                  <span className="absolute inset-[9px] rounded-full border border-dashed border-white/15" />
+                  <span data-dial className="relative flex h-[58px] w-[58px] items-center justify-center rounded-full border border-[#999] bg-[conic-gradient(from_20deg,#666,#242424,#777,#292929,#666)] shadow-[inset_0_2px_3px_rgba(255,255,255,0.35),0_2px_5px_rgba(0,0,0,0.8)] transition-transform duration-[420ms] ease-out">
+                    <span className="absolute left-1/2 top-[5px] h-[13px] w-[3px] -translate-x-1/2 rounded-full bg-white shadow-[0_0_5px_rgba(255,255,255,0.8)]" />
+                    <span className="h-2 w-2 rounded-full border border-white/60 bg-[#555]" />
+                  </span>
                 </span>
-                <span className="flex flex-col gap-1 pr-3">
-                  <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#8E8E8E]">01 · Select</span>
-                  <span className="text-[13px] font-bold uppercase tracking-[0.08em]">Explore the work</span>
-                </span>
-                <span className="pr-1 text-lg text-[#A3A3A3] transition-transform group-hover:translate-x-1 group-hover:text-white" aria-hidden="true">↗</span>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#D4D4D4]">Explore work</span>
               </a>
+
               <a
                 href="#contact"
-                className="group inline-flex min-h-[76px] items-center justify-between gap-8 border border-white/25 bg-black/40 px-5 py-4 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#D8D8D8] transition-colors hover:border-white/70 hover:bg-white/[0.04] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                onClick={(event) => {
+                  event.preventDefault();
+                  const dial = event.currentTarget.querySelector('[data-dial]') as HTMLElement | null;
+                  if (dial) dial.style.transform = 'rotate(-720deg)';
+                  window.setTimeout(() => { window.location.hash = 'contact'; }, 420);
+                }}
+                className="group flex w-[104px] flex-col items-center gap-4 text-center text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                aria-label="Start a conversation"
               >
-                <span>Start a conversation</span>
-                <span className="text-lg text-[#777] transition-transform group-hover:translate-x-1 group-hover:text-white" aria-hidden="true">↗</span>
+                <span className="relative flex h-[88px] w-[88px] items-center justify-center rounded-full border border-[#777] bg-[radial-gradient(circle_at_32%_25%,#777_0%,#3b3b3b_18%,#171717_58%,#090909_100%)] shadow-[inset_0_2px_3px_rgba(255,255,255,0.28),inset_0_-5px_9px_rgba(0,0,0,0.9),0_8px_18px_rgba(0,0,0,0.65)] transition-[filter] duration-200 group-hover:brightness-125">
+                  <span className="absolute inset-[5px] rounded-full border border-white/10" />
+                  <span className="absolute inset-[9px] rounded-full border border-dashed border-white/15" />
+                  <span data-dial className="relative flex h-[58px] w-[58px] items-center justify-center rounded-full border border-[#999] bg-[conic-gradient(from_20deg,#666,#242424,#777,#292929,#666)] shadow-[inset_0_2px_3px_rgba(255,255,255,0.35),0_2px_5px_rgba(0,0,0,0.8)] transition-transform duration-[420ms] ease-out">
+                    <span className="absolute left-1/2 top-[5px] h-[13px] w-[3px] -translate-x-1/2 rounded-full bg-white shadow-[0_0_5px_rgba(255,255,255,0.8)]" />
+                    <span className="h-2 w-2 rounded-full border border-white/60 bg-[#555]" />
+                  </span>
+                </span>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#D4D4D4]">Talk to us</span>
               </a>
             </div>
           </div>
@@ -3043,7 +3060,7 @@ export function App() {
   return (
     <div className="min-h-screen bg-black text-white antialiased selection:bg-white selection:text-black">
       {/* Persistent Minimal Header */}
-      <header className="fixed top-0 left-0 right-0 z-40 border-b border-white/15 bg-black/90">
+      <header className="fixed top-0 left-0 right-0 z-40 bg-transparent">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:px-10">
           <a
             href="#top"
