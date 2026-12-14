@@ -1782,9 +1782,9 @@ const HeroAndTunnelExperience: React.FC = () => {
                     <span className="h-2 w-2 rounded-full border border-white/60 bg-[#555]" />
                   </span>
                 </span>
-                <span className="rounded-sm bg-white/90 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#24101D] shadow-lg">Explore work</span>
+                <span className="rounded-sm bg-white/90 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--sd-accent)] shadow-lg">Explore work</span>
               </a>
-              <a href="#contact" onClick={(event) => { event.preventDefault(); const dial = event.currentTarget.querySelector('[data-brand-dial]') as HTMLElement | null; if (dial) dial.style.transform = 'rotate(-38deg)'; window.setTimeout(() => { window.location.hash = 'contact'; }, 260); }} className="pointer-events-auto group flex w-[104px] flex-col items-center gap-4 text-center text-[#24101D]" aria-label="Start a conversation">
+              <a href="#contact" onClick={(event) => { event.preventDefault(); const dial = event.currentTarget.querySelector('[data-brand-dial]') as HTMLElement | null; if (dial) dial.style.transform = 'rotate(-38deg)'; window.setTimeout(() => { window.location.hash = 'contact'; }, 260); }} className="pointer-events-auto group flex w-[104px] flex-col items-center gap-4 text-center text-[var(--sd-accent)]" aria-label="Start a conversation">
                 <span className="relative flex h-[88px] w-[88px] items-center justify-center rounded-full border-2 border-[#F5F5F5] bg-[radial-gradient(circle_at_32%_25%,#FFFFFF_0%,#D8D8D8_24%,#858585_68%,#424242_100%)] shadow-[inset_0_2px_4px_rgba(255,255,255,0.9),inset_0_-5px_9px_rgba(0,0,0,0.55),0_10px_24px_rgba(0,0,0,0.55)] transition-[filter] duration-200 group-hover:brightness-110">
                   <span data-brand-dial className="relative flex h-[58px] w-[58px] items-center justify-center rounded-full border-2 border-[#303030] bg-[conic-gradient(from_20deg,#FAFAFA,#A0A0A0,#F5F5F5,#777777,#FAFAFA)] shadow-[inset_0_2px_4px_rgba(255,255,255,0.9),0_2px_8px_rgba(0,0,0,0.55)] transition-transform duration-[420ms] ease-out">
                     <span className="absolute inset-[5px] rounded-full border border-white/10" />
@@ -1793,7 +1793,7 @@ const HeroAndTunnelExperience: React.FC = () => {
                     <span className="h-2 w-2 rounded-full border border-white/60 bg-[#555]" />
                   </span>
                 </span>
-                <span className="rounded-sm bg-white/90 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#24101D] shadow-lg">Talk to us</span>
+                <span className="rounded-sm bg-white/90 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--sd-accent)] shadow-lg">Talk to us</span>
               </a>
             </div>
           </div>
