@@ -1621,9 +1621,9 @@ const HeroAndTunnelExperience: React.FC = () => {
     >
       {/* Sticky Full-Viewport Stage */}
       <div
-        className="sticky top-0 h-screen w-full overflow-hidden bg-black transition-colors duration-700"
+        className="sticky top-0 h-screen h-[100svh] w-full overflow-hidden bg-black transition-colors duration-700"
         onPointerMove={(event) => {
-          if (stagePhase !== 'hero' || window.innerWidth < 768 || event.pointerType === 'touch') return;
+          if (stagePhase !== 'hero' || window.innerWidth < 1280 || event.pointerType === 'touch' || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
           const x = THREE.MathUtils.clamp(event.clientX / window.innerWidth, 0, 1);
           // Left half becomes a full black field, right half a full white field.
           // The narrow split is reserved for the centered composition.
@@ -1647,7 +1647,7 @@ const HeroAndTunnelExperience: React.FC = () => {
           {/* Desktop split: full-bleed black and white fields with a narrow, continuously animated seam. */}
           <div
             ref={featherDesktopRef}
-            className="absolute inset-0 hidden md:block"
+            className="absolute inset-0 hidden xl:block"
             style={{
               backgroundColor: '#FFFFFF',
               backgroundImage: 'linear-gradient(90deg, #050505 0%, #050505 calc(var(--hero-split, 50%) - 0.7%), #8A8A8A var(--hero-split, 50%), #FFFFFF calc(var(--hero-split, 50%) + 0.7%), #FFFFFF 100%)',
@@ -1658,7 +1658,7 @@ const HeroAndTunnelExperience: React.FC = () => {
           {/* Mobile keeps the same full-bleed split, rotated vertically. */}
           <div
             ref={featherMobileRef}
-            className="absolute inset-0 md:hidden"
+            className="absolute inset-0 xl:hidden"
             style={{
               backgroundColor: '#FFFFFF',
               backgroundImage: 'linear-gradient(180deg, #050505 0%, #050505 49.3%, #8A8A8A 50%, #FFFFFF 50.7%, #FFFFFF 100%)',
@@ -1702,7 +1702,7 @@ const HeroAndTunnelExperience: React.FC = () => {
           }}
         >
           <div
-            className={`pointer-events-auto absolute top-1/2 hidden w-[42vw] max-w-[620px] -translate-y-1/2 transition-all duration-[440ms] ease-[cubic-bezier(0.2,0.85,0.25,1)] md:block ${heroSide === 'right' ? 'left-[-24vw] opacity-0' : 'left-[5vw] opacity-100'}`}
+            className={`pointer-events-auto absolute top-1/2 hidden w-[42vw] max-w-[620px] -translate-y-1/2 transition-all duration-[440ms] ease-[cubic-bezier(0.2,0.85,0.25,1)] xl:block ${heroSide === 'right' ? 'left-[-24vw] opacity-0' : 'left-[5vw] opacity-100'}`}
           >
 
             <h1 className="text-[clamp(3.5rem,8vw,7.5rem)] font-bold leading-[0.91] tracking-[-0.075em] text-white">
@@ -1763,7 +1763,7 @@ const HeroAndTunnelExperience: React.FC = () => {
             </div>
           </div>
           <div
-            className={`pointer-events-auto absolute right-[7vw] top-1/2 hidden w-[42vw] max-w-[620px] -translate-y-1/2 text-right transition-all duration-[440ms] ease-[cubic-bezier(0.2,0.85,0.25,1)] md:block ${heroSide === 'left' ? 'translate-x-[24vw] opacity-0' : 'translate-x-0 opacity-100'}`}
+            className={`pointer-events-auto absolute right-[7vw] top-1/2 hidden w-[42vw] max-w-[620px] -translate-y-1/2 text-right transition-all duration-[440ms] ease-[cubic-bezier(0.2,0.85,0.25,1)] xl:block ${heroSide === 'left' ? 'translate-x-[24vw] opacity-0' : 'translate-x-0 opacity-100'}`}
           >
             <h1 className="text-[clamp(3.5rem,8vw,7.5rem)] font-bold leading-[0.91] tracking-[-0.075em] text-[#090909]">
               <span className="block">Build a brand.</span>
@@ -1799,7 +1799,7 @@ const HeroAndTunnelExperience: React.FC = () => {
           </div>
 
           {/* Mobile editorial layout: two clear stacked panels around the 3D object */}
-          <div className="pointer-events-auto absolute inset-x-0 top-0 z-30 flex h-full flex-col justify-between px-5 pb-[7vh] pt-[15vh] md:hidden">
+          <div className="pointer-events-auto absolute inset-x-0 top-0 z-30 flex h-full flex-col justify-between px-5 pb-[max(2rem,5svh)] pt-[max(6rem,13svh)] xl:hidden">
             <div className="max-w-[19rem]">
               <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.22em] text-white/60">Silver Disc · Core Systems</p>
               <h1 className="text-[clamp(2.25rem,10vw,3.35rem)] font-bold leading-[0.9] tracking-[-0.075em] text-white">
@@ -1814,7 +1814,7 @@ const HeroAndTunnelExperience: React.FC = () => {
             <div className="ml-auto max-w-[19rem] text-right">
               <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.22em] text-black/55">Meancore · Brand Studio</p>
               <h2 className="text-[clamp(2.1rem,9.2vw,3.15rem)] font-bold leading-[0.9] tracking-[-0.075em] text-black">
-                Build a brand.<br /><span className="text-black/55">Make it matter.</span>
+                Build a brand.<br /><span className="text-[#6B1028]">Make it matter.</span>
               </h2>
               <p className="mt-3 ml-auto max-w-[15rem] text-sm leading-snug text-black/75">An identity people recognise and remember.</p>
               <a href="#contact" className="mt-4 inline-flex min-h-10 items-center border border-black/60 px-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-black">
@@ -3401,7 +3401,7 @@ export function App() {
           </a>
 
           {/* Desktop Nav */}
-          <nav className="hidden items-center gap-8 md:flex" aria-label="Primary Navigation">
+          <nav className="hidden items-center gap-8 xl:flex" aria-label="Primary Navigation">
             {navItems.map((item) => (
               <a
                 key={item.href}
@@ -3423,7 +3423,7 @@ export function App() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="border border-white/30 px-3.5 py-2 text-xs font-bold uppercase tracking-[0.14em] text-white md:hidden"
+            className="border border-white/30 px-3.5 py-2 text-xs font-bold uppercase tracking-[0.14em] text-white xl:hidden"
             aria-expanded={mobileMenuOpen}
             aria-label="Toggle navigation menu"
           >
@@ -3433,7 +3433,7 @@ export function App() {
 
         {/* Mobile Dropdown Drawer */}
         {mobileMenuOpen && (
-          <div className="border-t border-white/15 bg-black px-6 py-6 md:hidden">
+          <div className="border-t border-white/15 bg-black px-6 py-6 xl:hidden">
             <nav className="flex flex-col space-y-4" aria-label="Mobile Navigation">
               {navItems.map((item) => (
                 <a
