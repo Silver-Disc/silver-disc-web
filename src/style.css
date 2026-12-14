@@ -1,9 +1,13 @@
 @import url('https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap');
 @import "tailwindcss";
 
-:root { font-family: 'Satoshi', sans-serif; color: #fff; background: #000; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+/* Silver Disc alternate accent colorway */
+
+:root { --sd-accent: #2C4F91; --sd-accent-hover: #2C4F91; font-family: 'Satoshi', sans-serif; color: #fff; background: #000; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
 html { scroll-behavior: smooth; background: #000; }
 body { margin: 0; min-width: 320px; min-height: 100vh; background: #000; }
 button, input, select, textarea { font: inherit; }
-button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-::selection { background: #fff; color: #000; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--sd-accent); outline-offset: 4px; }
+a[href^="#"]:not([href="#top"]):hover { color: var(--sd-accent); }
+a[href="#contact"]:hover { background-color: var(--sd-accent) !important; border-color: var(--sd-accent) !important; color: #fff !important; }
+::selection { background: var(--sd-accent); color: #fff; }
