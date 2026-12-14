@@ -953,8 +953,8 @@ const HeroAndTunnelExperience: React.FC = () => {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [webglFailed, setWebglFailed] = useState(false);
-  const [heroSide, setHeroSide] = useState<'left' | 'right'>('left');
-  const heroSideRef = useRef<'left' | 'right'>('left');
+  const [heroSide, setHeroSide] = useState<'left' | 'center' | 'right'>('center');
+  const heroSideRef = useRef<'left' | 'center' | 'right'>('center');
   const heroSpinTargetRef = useRef(0);
 
   // UI HUD State synced via RAF without triggering heavy React trees
@@ -996,7 +996,7 @@ const HeroAndTunnelExperience: React.FC = () => {
     const bgBright = new THREE.Color(0xffffff);
     scene.background = bgDark.clone();
     const fog = new THREE.FogExp2(0x000000, 0.0082);
-    let heroThemeBlend = 0;
+    let heroThemeBlend = 0.5;
     let heroSpinAngle = 0;
     scene.fog = fog;
 
@@ -1247,7 +1247,8 @@ const HeroAndTunnelExperience: React.FC = () => {
       const startQuat = new THREE.Quaternion().setFromRotationMatrix(startBasis);
 
       // Compute Hero Pose (offset to the right on desktop, lower-center on mobile)
-      heroThemeBlend += ((heroSideRef.current === 'right' ? 1 : 0) - heroThemeBlend) * 0.055;
+      const heroBlendTarget = heroSideRef.current === 'left' ? 0 : heroSideRef.current === 'right' ? 1 : 0.5;
+      heroThemeBlend += (heroBlendTarget - heroThemeBlend) * 0.055;
       heroSpinAngle += (heroSpinTargetRef.current - heroSpinAngle) * 0.055;
       const heroDiskOffset = window.innerWidth < 768 ? 0 : THREE.MathUtils.lerp(2.15, -2.15, heroThemeBlend);
       const heroRigPos = startFrame.pos.clone()
@@ -1421,18 +1422,23 @@ const HeroAndTunnelExperience: React.FC = () => {
         className="sticky top-0 h-screen w-full overflow-hidden bg-black transition-colors duration-700"
         onPointerMove={(event) => {
           if (stagePhase !== 'hero' || window.innerWidth < 768) return;
-          const nextSide = event.clientX < window.innerWidth / 2 ? 'left' : 'right';
+          const x = event.clientX / window.innerWidth;
+          const nextSide: 'left' | 'center' | 'right' = x < 0.42 ? 'left' : x > 0.68 ? 'right' : 'center';
           if (heroSideRef.current !== nextSide) {
+            const previousSide = heroSideRef.current;
             heroSideRef.current = nextSide;
-            heroSpinTargetRef.current += nextSide === 'right' ? Math.PI * 2 : -Math.PI * 2;
+            if (nextSide !== 'center' && previousSide !== 'center') {
+              heroSpinTargetRef.current += nextSide === 'right' ? Math.PI * 2 : -Math.PI * 2;
+            } else if (nextSide !== 'center') {
+              heroSpinTargetRef.current += nextSide === 'right' ? Math.PI * 2 : -Math.PI * 2;
+            }
             setHeroSide(nextSide);
           }
         }}
         onPointerLeave={() => {
-          if (heroSideRef.current !== 'left') {
-            heroSideRef.current = 'left';
-            heroSpinTargetRef.current -= Math.PI * 2;
-            setHeroSide('left');
+          if (heroSideRef.current !== 'center') {
+            heroSideRef.current = 'center';
+            setHeroSide('center');
           }
         }}
       >
@@ -1464,9 +1470,10 @@ const HeroAndTunnelExperience: React.FC = () => {
             transition: 'opacity 500ms ease, transform 500ms ease'
           }}
         >
-          <div className="absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 bg-white/35 shadow-[0_0_14px_rgba(255,255,255,0.12)] md:block" />
+          <div className="absolute right-0 top-0 h-full w-1/2 bg-[#E52E8A] transition-opacity duration-700" style={{ opacity: heroSide === "left" ? 0 : 1 }} />
+          <div className="absolute top-0 hidden h-full w-px bg-white/70 shadow-[0_0_18px_rgba(255,255,255,0.35)] transition-[left] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:block" style={{ left: heroSide === "left" ? "98%" : heroSide === "right" ? "2%" : "50%" }} />
           <div
-            className={`pointer-events-auto absolute top-1/2 w-[42vw] max-w-[620px] -translate-y-1/2 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${heroSide === 'left' ? 'left-[7vw] opacity-100' : 'left-[-42vw] opacity-0'}`}
+            className={`pointer-events-auto absolute top-1/2 w-[42vw] max-w-[620px] -translate-y-1/2 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${heroSide === 'right' ? 'left-[-42vw] opacity-0' : 'left-[5vw] opacity-100'}`}
           >
 
             <h1 className="text-[clamp(3.5rem,8vw,7.5rem)] font-bold leading-[0.91] tracking-[-0.075em] text-white">
@@ -1495,7 +1502,7 @@ const HeroAndTunnelExperience: React.FC = () => {
                 onClick={(event) => {
                   event.preventDefault();
                   const dial = event.currentTarget.querySelector('[data-dial]') as HTMLElement | null;
-                  if (dial) dial.style.transform = 'rotate(720deg)';
+                  if (dial) dial.style.transform = 'rotate(34deg)';
                   window.setTimeout(() => { window.location.hash = 'work'; }, 420);
                 }}
                 className="group flex w-[104px] flex-col items-center gap-4 text-center text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
@@ -1517,7 +1524,7 @@ const HeroAndTunnelExperience: React.FC = () => {
                 onClick={(event) => {
                   event.preventDefault();
                   const dial = event.currentTarget.querySelector('[data-dial]') as HTMLElement | null;
-                  if (dial) dial.style.transform = 'rotate(-720deg)';
+                  if (dial) dial.style.transform = 'rotate(-34deg)';
                   window.setTimeout(() => { window.location.hash = 'contact'; }, 420);
                 }}
                 className="group flex w-[104px] flex-col items-center gap-4 text-center text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
@@ -1536,7 +1543,7 @@ const HeroAndTunnelExperience: React.FC = () => {
             </div>
           </div>
           <div
-            className={`pointer-events-auto absolute right-[7vw] top-1/2 w-[42vw] max-w-[620px] -translate-y-1/2 text-right transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${heroSide === 'right' ? 'translate-x-0 opacity-100' : 'translate-x-[42vw] opacity-0'}`}
+            className={`pointer-events-auto absolute right-[7vw] top-1/2 w-[42vw] max-w-[620px] -translate-y-1/2 text-right transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${heroSide === 'left' ? 'translate-x-[42vw] opacity-0' : 'translate-x-0 opacity-100'}`}
           >
             <h1 className="text-[clamp(3.5rem,8vw,7.5rem)] font-bold leading-[0.91] tracking-[-0.075em] text-white">
               <span className="block">Build a brand.</span>
@@ -1546,11 +1553,25 @@ const HeroAndTunnelExperience: React.FC = () => {
               An identity people recognise and remember.
             </p>
             <div className="mt-12 flex flex-wrap justify-end gap-10 sm:mt-14 sm:gap-14">
-              <a href="#work" onClick={(event) => { event.preventDefault(); window.location.hash = 'work'; }} className="pointer-events-auto flex w-[104px] flex-col items-center gap-4 text-center text-white" aria-label="Explore the work">
-                <span className="flex h-[88px] w-[88px] items-center justify-center rounded-full border border-[#777] bg-[radial-gradient(circle_at_32%_25%,#777_0%,#3b3b3b_18%,#171717_58%,#090909_100%)] shadow-[inset_0_2px_3px_rgba(255,255,255,0.28),inset_0_-5px_9px_rgba(0,0,0,0.9),0_8px_18px_rgba(0,0,0,0.65)]">Explore</span>
+              <a href="#work" onClick={(event) => { event.preventDefault(); const dial = event.currentTarget.querySelector('[data-brand-dial]') as HTMLElement | null; if (dial) dial.style.transform = 'rotate(38deg)'; window.setTimeout(() => { window.location.hash = 'work'; }, 260); }} className="pointer-events-auto group flex w-[104px] flex-col items-center gap-4 text-center text-[#24101D]" aria-label="Explore the work">
+                <span className="relative flex h-[92px] w-[92px] items-center justify-center rounded-[30%] border border-[#FFB3D7] bg-[conic-gradient(from_20deg,#FFB3D7,#FF4FA3,#8D1B73,#FFB3D7,#FF4FA3)] shadow-[inset_0_2px_8px_rgba(255,255,255,0.65),0_12px_28px_rgba(40,0,25,0.35)] transition-transform duration-300 group-hover:scale-105">
+                  <span data-brand-dial className="relative flex h-[66px] w-[66px] items-center justify-center rounded-full border-[3px] border-[#FFE0EF] bg-[radial-gradient(circle_at_35%_25%,#FFF1F8,#F06BAE_35%,#8E1B66_78%,#4A0C3B)] shadow-[inset_0_3px_8px_rgba(255,255,255,0.7),inset_0_-7px_10px_rgba(40,0,25,0.55)] transition-transform duration-300 ease-out">
+                    <span className="absolute inset-[8px] rounded-full border border-dashed border-white/80" />
+                    <span className="absolute left-1/2 top-[3px] h-[15px] w-[4px] -translate-x-1/2 rounded-full bg-white shadow-[0_0_8px_white]" />
+                    <span className="h-3 w-3 rounded-full border-2 border-white bg-[#B91C70]" />
+                  </span>
+                </span>
+                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#2A1020]">Explore work</span>
               </a>
-              <a href="#contact" onClick={(event) => { event.preventDefault(); window.location.hash = 'contact'; }} className="pointer-events-auto flex w-[104px] flex-col items-center gap-4 text-center text-white" aria-label="Start a conversation">
-                <span className="flex h-[88px] w-[88px] items-center justify-center rounded-full border border-[#777] bg-[radial-gradient(circle_at_32%_25%,#777_0%,#3b3b3b_18%,#171717_58%,#090909_100%)] shadow-[inset_0_2px_3px_rgba(255,255,255,0.28),inset_0_-5px_9px_rgba(0,0,0,0.9),0_8px_18px_rgba(0,0,0,0.65)]">Talk</span>
+              <a href="#contact" onClick={(event) => { event.preventDefault(); const dial = event.currentTarget.querySelector('[data-brand-dial]') as HTMLElement | null; if (dial) dial.style.transform = 'rotate(-38deg)'; window.setTimeout(() => { window.location.hash = 'contact'; }, 260); }} className="pointer-events-auto group flex w-[104px] flex-col items-center gap-4 text-center text-[#24101D]" aria-label="Start a conversation">
+                <span className="relative flex h-[92px] w-[92px] items-center justify-center rounded-[30%] border border-[#FFB3D7] bg-[conic-gradient(from_20deg,#FFB3D7,#FF4FA3,#8D1B73,#FFB3D7,#FF4FA3)] shadow-[inset_0_2px_8px_rgba(255,255,255,0.65),0_12px_28px_rgba(40,0,25,0.35)] transition-transform duration-300 group-hover:scale-105">
+                  <span data-brand-dial className="relative flex h-[66px] w-[66px] items-center justify-center rounded-full border-[3px] border-[#FFE0EF] bg-[radial-gradient(circle_at_35%_25%,#FFF1F8,#F06BAE_35%,#8E1B66_78%,#4A0C3B)] shadow-[inset_0_3px_8px_rgba(255,255,255,0.7),inset_0_-7px_10px_rgba(40,0,25,0.55)] transition-transform duration-300 ease-out">
+                    <span className="absolute inset-[8px] rounded-full border border-dashed border-white/80" />
+                    <span className="absolute left-1/2 top-[3px] h-[15px] w-[4px] -translate-x-1/2 rounded-full bg-white shadow-[0_0_8px_white]" />
+                    <span className="h-3 w-3 rounded-full border-2 border-white bg-[#B91C70]" />
+                  </span>
+                </span>
+                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#2A1020]">Talk to us</span>
               </a>
             </div>
           </div>
