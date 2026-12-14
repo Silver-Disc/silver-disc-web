@@ -1344,8 +1344,8 @@ const HeroAndTunnelExperience: React.FC = () => {
 
       // Choreography Breakdown:
       // [0.00 -> 0.14] Hero Stage: Cartridge framed on right, hero editorial copy prominent on left
-      // [0.14 -> 0.28] Mechanical Reload: Shutter retracts & snaps back, cartridge straightens & moves center-forward, hero copy recedes
-      // [0.28 -> 0.90] Full-Screen 3D Curved Tunnel: Chase camera follows cartridge down the curved gallery spline
+      // [0.14 -> 0.38] Mechanical Reload + eased chase-camera hand-off into the tunnel
+      // [0.38 -> 0.90] Full-Screen 3D Curved Tunnel: Chase camera follows cartridge down the curved gallery spline
       // [0.90 -> 1.00] Bright High-Contrast Exit into Work Section
 
       const isMobile = window.innerWidth < 1024;
@@ -1485,7 +1485,10 @@ const HeroAndTunnelExperience: React.FC = () => {
         }
 
         scene.background = null;
-        fog.color.copy(bgDark).lerp(bgMaroon, heroThemeBlend);
+        fog.color.copy(bgDark).lerp(bgMaroon, heroThemeBlend).lerp(
+          bgDark,
+          THREE.MathUtils.smoothstep(currentProgress, 0.24, 0.38)
+        );
       } else {
         // Phase 3 & 4: Full-Viewport Curved 3D Tunnel + Bright Exit Transition
         shutterGroup.position.y = 0;
@@ -1549,7 +1552,7 @@ const HeroAndTunnelExperience: React.FC = () => {
       const wOp = THREE.MathUtils.smoothstep(currentProgress, 0.90, 0.99);
       setWhiteoutOpacity(Number(wOp.toFixed(2)));
 
-      const nextPhase = currentProgress < 0.13 ? 'hero' : currentProgress < 0.28 ? 'reload' : currentProgress < 0.92 ? 'tunnel' : 'exit';
+      const nextPhase = currentProgress < 0.13 ? 'hero' : currentProgress < 0.38 ? 'reload' : currentProgress < 0.92 ? 'tunnel' : 'exit';
       if (nextPhase !== lastPhase) {
         lastPhase = nextPhase;
         setStagePhase(nextPhase);
