@@ -952,10 +952,118 @@ function createMonochromeStudioEnv(renderer: THREE.WebGLRenderer) {
 const HeroAndTunnelExperience: React.FC = () => {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const dotCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const [webglFailed, setWebglFailed] = useState(false);
   const [heroSide, setHeroSide] = useState<'left' | 'center' | 'right'>('center');
   const heroSideRef = useRef<'left' | 'center' | 'right'>('center');
   const heroSpinTargetRef = useRef(0);
+
+  useEffect(() => {
+    const canvas = dotCanvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    type Dot = { x: number; y: number; homeX: number; homeY: number; vx: number; vy: number; intensity: number };
+    let dots: Dot[] = [];
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let pointerX = -10000;
+    let pointerY = -10000;
+    let pointerActive = false;
+    let raf = 0;
+    let visible = true;
+    const spacing = 25;
+    const radius = 178;
+    const radiusSq = radius * radius;
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dots = [];
+      const cols = Math.ceil(width / spacing) + 1;
+      const rows = Math.ceil(height / spacing) + 1;
+      const ox = (width - (cols - 1) * spacing) / 2;
+      const oy = (height - (rows - 1) * spacing) / 2;
+      for (let row = 0; row < rows; row++) {
+        for (let col = 0; col < cols; col++) {
+          const x = ox + col * spacing;
+          const y = oy + row * spacing;
+          dots.push({ x, y, homeX: x, homeY: y, vx: 0, vy: 0, intensity: 0 });
+        }
+      }
+    };
+    const onMove = (event: PointerEvent) => {
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      pointerActive = true;
+    };
+    const onLeave = () => { pointerActive = false; };
+    const onVisibility = () => { visible = !document.hidden; };
+    const render = () => {
+      raf = requestAnimationFrame(render);
+      if (!visible) return;
+      ctx.clearRect(0, 0, width, height);
+      const split = width * 0.5;
+      for (const dot of dots) {
+        let tx = dot.homeX;
+        let ty = dot.homeY;
+        let influence = 0;
+        if (pointerActive) {
+          const dx = dot.homeX - pointerX;
+          const dy = dot.homeY - pointerY;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < radiusSq) {
+            const dist = Math.sqrt(distSq);
+            const falloff = 1 - dist / radius;
+            influence = falloff * falloff * (3 - 2 * falloff);
+            const push = (0.22 + influence * 0.36) * radius * 0.34;
+            if (dist > 0.001) {
+              tx += (dx / dist) * push * influence;
+              ty += (dy / dist) * push * influence;
+            }
+          }
+        }
+        dot.vx = (dot.vx + (tx - dot.x) * 0.085) * 0.78;
+        dot.vy = (dot.vy + (ty - dot.y) * 0.085) * 0.78;
+        dot.x += dot.vx;
+        dot.y += dot.vy;
+        dot.intensity += (influence - dot.intensity) * 0.18;
+        const isBrandSide = dot.homeX >= split;
+        const base = isBrandSide ? [145, 145, 153, 0.24] : [205, 205, 211, 0.28];
+        const active = isBrandSide ? [35, 35, 43] : [244, 244, 248];
+        const t = dot.intensity;
+        const r = Math.round(base[0] + (active[0] - base[0]) * t);
+        const g = Math.round(base[1] + (active[1] - base[1]) * t);
+        const b = Math.round(base[2] + (active[2] - base[2]) * t);
+        const alpha = base[3] + (0.78 - base[3]) * t;
+        const size = 1.05 + t * 1.65;
+        ctx.beginPath();
+        ctx.arc(dot.x, dot.y, size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${r},${g},${b},${alpha})`;
+        ctx.fill();
+      }
+    };
+    resize();
+    window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('pointerleave', onLeave);
+    document.addEventListener('visibilitychange', onVisibility);
+    raf = requestAnimationFrame(render);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerleave', onLeave);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
 
   // UI HUD State synced via RAF without triggering heavy React trees
   const [stagePhase, setStagePhase] = useState<'hero' | 'reload' | 'tunnel' | 'exit'>('hero');
@@ -1459,6 +1567,12 @@ const HeroAndTunnelExperience: React.FC = () => {
             transition: "background 900ms cubic-bezier(0.22,1,0.36,1)"
           }}
         />
+        <canvas
+          ref={dotCanvasRef}
+          className="pointer-events-none absolute inset-0 z-[5] h-full w-full"
+          style={{ opacity: heroOpacity }}
+          aria-hidden="true"
+        />
         {/* Continuous WebGL Canvas */}
         {!webglFailed ? (
           <canvas
@@ -1487,9 +1601,8 @@ const HeroAndTunnelExperience: React.FC = () => {
             transition: 'opacity 500ms ease, transform 500ms ease'
           }}
         >
-          <div className="absolute top-0 hidden h-full w-px bg-white/70 shadow-[0_0_18px_rgba(255,255,255,0.35)] transition-[left] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:block" style={{ left: heroSide === "left" ? "98%" : heroSide === "right" ? "2%" : "50%" }} />
           <div
-            className={`pointer-events-auto absolute top-1/2 w-[42vw] max-w-[620px] -translate-y-1/2 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${heroSide === 'left' ? 'left-[5vw] opacity-100' : 'left-[-34vw] opacity-0'}`}
+            className={`pointer-events-auto absolute top-1/2 w-[42vw] max-w-[620px] -translate-y-1/2 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${heroSide === 'left' ? 'left-[5vw] opacity-100' : 'left-[-30vw] opacity-25'}`}
           >
 
             <h1 className="text-[clamp(3.5rem,8vw,7.5rem)] font-bold leading-[0.91] tracking-[-0.075em] text-white">
@@ -1559,7 +1672,7 @@ const HeroAndTunnelExperience: React.FC = () => {
             </div>
           </div>
           <div
-            className={`pointer-events-auto absolute right-[7vw] top-1/2 w-[42vw] max-w-[620px] -translate-y-1/2 text-right transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${heroSide === 'right' ? 'translate-x-0 opacity-100' : 'translate-x-[34vw] opacity-0'}`}
+            className={`pointer-events-auto absolute right-[7vw] top-1/2 w-[42vw] max-w-[620px] -translate-y-1/2 text-right transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${heroSide === 'right' ? 'translate-x-0 opacity-100' : 'translate-x-[30vw] opacity-25'}`}
           >
             <h1 className="text-[clamp(3.5rem,8vw,7.5rem)] font-bold leading-[0.91] tracking-[-0.075em] text-[#090909]">
               <span className="block">Build a brand.</span>
