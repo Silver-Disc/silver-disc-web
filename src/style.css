@@ -9,4 +9,3 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 a[href^="#"]:not([href="#top"]):hover { color: var(--sd-accent); }
 a[href="#contact"]:hover { background-color: var(--sd-accent) !important; border-color: var(--sd-accent) !important; color: #fff !important; }
 ::selection { background: var(--sd-accent); color: #fff; }
-::selection { background: #fff; color: #000; }
