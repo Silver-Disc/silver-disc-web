@@ -3373,7 +3373,7 @@ function normalizeAccentColor(raw: string): string | null {
     return `#${hex.toUpperCase()}`;
   }
 
-  const rgbMatch = value.match(/^rgb\\(\\s*(\\d{1,3})\\s*,\\s*(\\d{1,3})\\s*,\\s*(\\d{1,3})\\s*\\)$/i);
+  const rgbMatch = value.match(/^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/i);
   if (rgbMatch) {
     const channels = rgbMatch.slice(1).map(Number);
     if (channels.every((channel) => channel >= 0 && channel <= 255)) {
