@@ -1,6 +1,8 @@
 @import url('https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap');
 @import "tailwindcss";
 
+/* Silver Disc alternate accent colorway */
+
 :root { --sd-accent: #6155F5; --sd-accent-hover: #5145E8; font-family: 'Satoshi', sans-serif; color: #fff; background: #000; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
 html { scroll-behavior: smooth; background: #000; }
 body { margin: 0; min-width: 320px; min-height: 100vh; background: #000; }
