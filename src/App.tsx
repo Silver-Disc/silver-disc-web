@@ -3387,7 +3387,7 @@ export function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-black text-white antialiased selection:bg-white selection:text-black">
+    <div className="min-h-screen bg-black text-white antialiased selection:bg-[var(--sd-accent)] selection:text-white">
       {/* Persistent Minimal Header */}
       <header className="fixed top-0 left-0 right-0 z-40 border-b border-white/10 bg-[#080808]/95 text-white shadow-[0_4px_24px_rgba(0,0,0,0.35)] backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:px-10">
