@@ -1389,7 +1389,7 @@ const HeroAndTunnelExperience: React.FC = () => {
         shutterGroup.position.y = shutterLift;
 
         // Tunnel begins dark/subtle at hero and expands seamlessly as reload completes
-        const tunnelReveal = THREE.MathUtils.smoothstep(currentProgress, 0.18, 0.28);
+        const tunnelReveal = THREE.MathUtils.smoothstep(currentProgress, 0.18, 0.38);
         tunnelGroup.visible = tunnelReveal > 0.01;
         tunnelGroup.scale.setScalar(0.75 + tunnelReveal * 0.25);
         fog.density = THREE.MathUtils.lerp(0.032, 0.0085, tunnelReveal);
