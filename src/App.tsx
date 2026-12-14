@@ -1800,24 +1800,24 @@ const HeroAndTunnelExperience: React.FC = () => {
 
           {/* Mobile editorial layout: two clear stacked panels around the 3D object */}
           <div className="pointer-events-auto absolute inset-x-0 top-0 z-30 flex h-full flex-col justify-between px-5 pb-[max(2rem,5svh)] pt-[max(6rem,13svh)] xl:hidden">
-            <div className="max-w-[19rem]">
-              <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.22em] text-white/60">Silver Disc · Core Systems</p>
+            <div className="w-fit max-w-[19rem] rounded-sm border border-white/15 bg-[#080808]/95 p-4 shadow-[0_12px_36px_rgba(0,0,0,0.28)] backdrop-blur-md sm:p-5">
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/80">Silver Disc · Core Systems</p>
               <h1 className="text-[clamp(2.25rem,10vw,3.35rem)] font-bold leading-[0.9] tracking-[-0.075em] text-white">
-                Run the business.<br /><span className="text-white/55">Not after it.</span>
+                Run the business.<br /><span className="text-white/75">Not after it.</span>
               </h1>
-              <p className="mt-3 max-w-[15rem] text-sm leading-snug text-white/75">Systems that keep the business moving.</p>
-              <a href="#work" className="mt-4 inline-flex min-h-10 items-center border border-white/60 px-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-white">
+              <p className="mt-3 max-w-[15rem] text-sm leading-snug text-white/90">Systems that keep the business moving.</p>
+              <a href="#work" className="mt-4 inline-flex min-h-10 items-center border border-white/80 px-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-white">
                 Explore work <span className="ml-3" aria-hidden="true">↗</span>
               </a>
             </div>
 
-            <div className="ml-auto max-w-[19rem] text-right">
-              <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.22em] text-black/55">Meancore · Brand Studio</p>
+            <div className="ml-auto w-fit max-w-[19rem] rounded-sm border border-black/10 bg-white/[0.97] p-4 text-right shadow-[0_12px_36px_rgba(0,0,0,0.18)] backdrop-blur-md sm:p-5">
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#454545]">Meancore · Brand Studio</p>
               <h2 className="text-[clamp(2.1rem,9.2vw,3.15rem)] font-bold leading-[0.9] tracking-[-0.075em] text-black">
                 Build a brand.<br /><span className="text-[#6B1028]">Make it matter.</span>
               </h2>
-              <p className="mt-3 ml-auto max-w-[15rem] text-sm leading-snug text-black/75">An identity people recognise and remember.</p>
-              <a href="#contact" className="mt-4 inline-flex min-h-10 items-center border border-black/60 px-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-black">
+              <p className="mt-3 ml-auto max-w-[15rem] text-sm leading-snug text-[#303030]">An identity people recognise and remember.</p>
+              <a href="#contact" className="mt-4 inline-flex min-h-10 items-center border border-[#333333] px-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#111111]">
                 Talk to us <span className="ml-3" aria-hidden="true">↗</span>
               </a>
             </div>
