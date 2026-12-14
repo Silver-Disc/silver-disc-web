@@ -955,6 +955,7 @@ const HeroAndTunnelExperience: React.FC = () => {
   const [webglFailed, setWebglFailed] = useState(false);
   const [heroSide, setHeroSide] = useState<'left' | 'right'>('left');
   const heroSideRef = useRef<'left' | 'right'>('left');
+  const heroSpinTargetRef = useRef(0);
 
   // UI HUD State synced via RAF without triggering heavy React trees
   const [stagePhase, setStagePhase] = useState<'hero' | 'reload' | 'tunnel' | 'exit'>('hero');
@@ -996,6 +997,7 @@ const HeroAndTunnelExperience: React.FC = () => {
     scene.background = bgDark.clone();
     const fog = new THREE.FogExp2(0x000000, 0.0082);
     let heroThemeBlend = 0;
+    let heroSpinAngle = 0;
     scene.fog = fog;
 
     const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 260);
@@ -1246,7 +1248,8 @@ const HeroAndTunnelExperience: React.FC = () => {
 
       // Compute Hero Pose (offset to the right on desktop, lower-center on mobile)
       heroThemeBlend += ((heroSideRef.current === 'right' ? 1 : 0) - heroThemeBlend) * 0.055;
-      const heroDiskOffset = isMobile ? 0 : THREE.MathUtils.lerp(1.65, -1.65, heroThemeBlend);
+      heroSpinAngle += (heroSpinTargetRef.current - heroSpinAngle) * 0.055;
+      const heroDiskOffset = isMobile ? 0 : THREE.MathUtils.lerp(2.15, -2.15, heroThemeBlend);
       const heroRigPos = startFrame.pos.clone()
         .addScaledVector(startFrame.B, heroDiskOffset)
         .addScaledVector(startFrame.N, isMobile ? -0.62 : 0.04);
@@ -1291,7 +1294,7 @@ const HeroAndTunnelExperience: React.FC = () => {
         cartridge.scale.setScalar(THREE.MathUtils.lerp(isMobile ? 1.05 : 1.32, 1.24, reloadNorm));
         cartridge.rotation.x = THREE.MathUtils.lerp(-0.18, -0.34, reloadNorm) + smoothY * 0.08;
         cartridge.rotation.y = THREE.MathUtils.lerp(-0.42, 0.0, reloadNorm) + smoothX * 0.14;
-        cartridge.rotation.z = THREE.MathUtils.lerp(0.06, 0.0, reloadNorm) - smoothX * 0.08;
+        cartridge.rotation.z = THREE.MathUtils.lerp(0.06, 0.0, reloadNorm) - smoothX * 0.08 + heroSpinAngle;
 
         camera.position.lerpVectors(heroCamPos, reloadCamPos, reloadNorm);
         camera.position.x += smoothX * 0.28;
@@ -1421,12 +1424,16 @@ const HeroAndTunnelExperience: React.FC = () => {
           const nextSide = event.clientX < window.innerWidth / 2 ? 'left' : 'right';
           if (heroSideRef.current !== nextSide) {
             heroSideRef.current = nextSide;
+            heroSpinTargetRef.current += nextSide === 'right' ? Math.PI * 2 : -Math.PI * 2;
             setHeroSide(nextSide);
           }
         }}
         onPointerLeave={() => {
-          heroSideRef.current = 'left';
-          setHeroSide('left');
+          if (heroSideRef.current !== 'left') {
+            heroSideRef.current = 'left';
+            heroSpinTargetRef.current -= Math.PI * 2;
+            setHeroSide('left');
+          }
         }}
       >
         {/* Continuous WebGL Canvas */}
@@ -1450,17 +1457,18 @@ const HeroAndTunnelExperience: React.FC = () => {
 
         {/* STAGE 1: HERO EDITORIAL OVERLAY */}
         <div
-          className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-between px-6 pt-28 pb-12 sm:px-10 lg:justify-center"
+          className="pointer-events-none absolute inset-0 z-10"
           style={{
             opacity: heroOpacity,
-            pointerEvents: heroOpacity > 0.15 ? 'auto' : 'none',
-            transform: `translateY(${(1 - heroOpacity) * -28}px)`
+            transform: `translateY(${(1 - heroOpacity) * -28}px)`,
+            transition: 'opacity 500ms ease, transform 500ms ease'
           }}
         >
+          <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-white/35 shadow-[0_0_14px_rgba(255,255,255,0.12)]" />
           <div
-            className="max-w-2xl transition-transform duration-700 ease-out"
-            style={{ transform: heroSide === 'left' ? 'translateX(5vw)' : 'translateX(-5vw)' }}
+            className={`absolute top-1/2 w-[42vw] max-w-[620px] -translate-y-1/2 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${heroSide === 'left' ? 'left-[7vw] opacity-100' : 'left-[-42vw] opacity-0'}`}
           >
+
             <h1 className="text-[clamp(3.5rem,8vw,7.5rem)] font-bold leading-[0.91] tracking-[-0.075em] text-white">
               {heroSide === 'left' ? (
                 <>
@@ -1524,6 +1532,25 @@ const HeroAndTunnelExperience: React.FC = () => {
                   </span>
                 </span>
                 <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#D4D4D4]">Talk to us</span>
+              </a>
+            </div>
+          </div>
+          <div
+            className={`pointer-events-auto absolute right-[7vw] top-1/2 w-[42vw] max-w-[620px] -translate-y-1/2 text-right transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${heroSide === 'right' ? 'translate-x-0 opacity-100' : 'translate-x-[42vw] opacity-0'}`}
+          >
+            <h1 className="text-[clamp(3.5rem,8vw,7.5rem)] font-bold leading-[0.91] tracking-[-0.075em] text-white">
+              <span className="block">Build a brand.</span>
+              <span className="mt-1 block text-[#f0a8b8]">Make it matter.</span>
+            </h1>
+            <p className="mt-7 text-[clamp(1.35rem,2.5vw,2rem)] font-medium leading-[1.12] tracking-[-0.045em] text-[#E2E2E2] sm:mt-9">
+              An identity people recognise and remember.
+            </p>
+            <div className="mt-12 flex flex-wrap justify-end gap-10 sm:mt-14 sm:gap-14">
+              <a href="#work" onClick={(event) => { event.preventDefault(); window.location.hash = 'work'; }} className="pointer-events-auto flex w-[104px] flex-col items-center gap-4 text-center text-white" aria-label="Explore the work">
+                <span className="flex h-[88px] w-[88px] items-center justify-center rounded-full border border-[#777] bg-[radial-gradient(circle_at_32%_25%,#777_0%,#3b3b3b_18%,#171717_58%,#090909_100%)] shadow-[inset_0_2px_3px_rgba(255,255,255,0.28),inset_0_-5px_9px_rgba(0,0,0,0.9),0_8px_18px_rgba(0,0,0,0.65)]">Explore</span>
+              </a>
+              <a href="#contact" onClick={(event) => { event.preventDefault(); window.location.hash = 'contact'; }} className="pointer-events-auto flex w-[104px] flex-col items-center gap-4 text-center text-white" aria-label="Start a conversation">
+                <span className="flex h-[88px] w-[88px] items-center justify-center rounded-full border border-[#777] bg-[radial-gradient(circle_at_32%_25%,#777_0%,#3b3b3b_18%,#171717_58%,#090909_100%)] shadow-[inset_0_2px_3px_rgba(255,255,255,0.28),inset_0_-5px_9px_rgba(0,0,0,0.9),0_8px_18px_rgba(0,0,0,0.65)]">Talk</span>
               </a>
             </div>
           </div>
