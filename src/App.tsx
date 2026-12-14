@@ -3361,8 +3361,79 @@ const ContactAndFooter: React.FC = () => {
 // MAIN APPLICATION ROOT
 // ============================================================================
 
+const DEFAULT_ACCENT = '#2C4F91';
+
+function normalizeAccentColor(raw: string): string | null {
+  const value = raw.trim();
+  const hexMatch = value.match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if (hexMatch) {
+    const hex = hexMatch[1].length === 3
+      ? hexMatch[1].split('').map((part) => part + part).join('')
+      : hexMatch[1];
+    return `#${hex.toUpperCase()}`;
+  }
+
+  const rgbMatch = value.match(/^rgb\\(\\s*(\\d{1,3})\\s*,\\s*(\\d{1,3})\\s*,\\s*(\\d{1,3})\\s*\\)$/i);
+  if (rgbMatch) {
+    const channels = rgbMatch.slice(1).map(Number);
+    if (channels.every((channel) => channel >= 0 && channel <= 255)) {
+      return `#${channels.map((channel) => channel.toString(16).padStart(2, '0')).join('').toUpperCase()}`;
+    }
+  }
+
+  return null;
+}
+
 export function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [accentColor, setAccentColor] = useState(() => {
+    if (typeof window === 'undefined') return DEFAULT_ACCENT;
+    return normalizeAccentColor(window.localStorage.getItem('silver-disc-accent') || '') || DEFAULT_ACCENT;
+  });
+  const [accentInput, setAccentInput] = useState(accentColor);
+  const [accentError, setAccentError] = useState('');
+  const [accentDialogOpen, setAccentDialogOpen] = useState(false);
+  const accentTriggerRef = useRef<HTMLButtonElement>(null);
+  const accentInputRef = useRef<HTMLInputElement>(null);
+  const accentDialogRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    document.documentElement.style.setProperty('--sd-accent', accentColor);
+    document.documentElement.style.setProperty('--sd-accent-hover', accentColor);
+    window.localStorage.setItem('silver-disc-accent', accentColor);
+  }, [accentColor]);
+
+  useEffect(() => {
+    if (!accentDialogOpen) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const focusTimer = window.requestAnimationFrame(() => accentInputRef.current?.focus());
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setAccentDialogOpen(false);
+    };
+    window.addEventListener('keydown', handleEscape);
+    return () => {
+      window.cancelAnimationFrame(focusTimer);
+      window.removeEventListener('keydown', handleEscape);
+      if (previouslyFocused && previouslyFocused !== document.body) previouslyFocused.focus();
+    };
+  }, [accentDialogOpen]);
+
+  const handleAccentInput = (value: string) => {
+    setAccentInput(value);
+    const normalized = normalizeAccentColor(value);
+    if (normalized) {
+      setAccentColor(normalized);
+      setAccentError('');
+    } else {
+      setAccentError('');
+    }
+  };
+
+  const resetAccent = () => {
+    setAccentColor(DEFAULT_ACCENT);
+    setAccentInput(DEFAULT_ACCENT);
+    setAccentError('');
+  };
 
   // Inject Satoshi Fontshare stylesheet & enforce base monochrome styles
   useEffect(() => {
@@ -3476,6 +3547,117 @@ export function App() {
         {/* 7 & 8. Contact (Netlify Forms) & Footer */}
         <ContactAndFooter />
       </main>
+
+      <button
+        ref={accentTriggerRef}
+        type="button"
+        onClick={() => setAccentDialogOpen(true)}
+        className="fixed bottom-5 right-5 z-[60] inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-[#101010]/95 px-4 py-3 text-xs font-semibold tracking-wide text-white shadow-2xl backdrop-blur-xl transition-colors hover:border-[var(--sd-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sd-accent)]"
+        aria-haspopup="dialog"
+        aria-expanded={accentDialogOpen}
+        aria-label="Open accent color lab"
+      >
+        <span className="h-3 w-3 rounded-full border border-white/30" style={{ backgroundColor: accentColor }} aria-hidden="true" />
+        Accent lab
+      </button>
+
+      {accentDialogOpen && (
+        <div
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/75 px-4 py-6 backdrop-blur-sm"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setAccentDialogOpen(false);
+          }}
+        >
+          <div
+            ref={accentDialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="accent-lab-title"
+            aria-describedby="accent-lab-description"
+            onKeyDown={(event) => {
+              if (event.key !== 'Tab') return;
+              const focusable = accentDialogRef.current?.querySelectorAll<HTMLElement>('input:not([disabled]), button:not([disabled])');
+              if (!focusable?.length) return;
+              const first = focusable[0];
+              const last = focusable[focusable.length - 1];
+              if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+              } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+              }
+            }}
+            className="w-full max-w-md rounded-2xl border border-white/15 bg-[#101010] p-6 text-white shadow-[0_24px_100px_rgba(0,0,0,0.7)] sm:p-7"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/45">Live theme control</p>
+                <h2 id="accent-lab-title" className="mt-2 text-2xl font-semibold tracking-tight">Accent lab</h2>
+                <p id="accent-lab-description" className="mt-2 text-sm leading-relaxed text-white/60">
+                  Try a HEX code or an RGB value. Valid colors update the entire page instantly.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAccentDialogOpen(false)}
+                className="rounded-full border border-white/15 px-3 py-2 text-xs text-white/70 transition-colors hover:border-white/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sd-accent)]"
+                aria-label="Close accent color lab"
+              >
+                Close
+              </button>
+            </div>
+
+            <label htmlFor="accent-color-input" className="mt-6 block text-xs font-semibold uppercase tracking-[0.14em] text-white/75">
+              HEX or RGB value
+            </label>
+            <input
+              ref={accentInputRef}
+              id="accent-color-input"
+              type="text"
+              value={accentInput}
+              onChange={(event) => handleAccentInput(event.target.value)}
+              onBlur={() => {
+                if (accentInput.trim() && !normalizeAccentColor(accentInput)) {
+                  setAccentError('Use a HEX value like #2C4F91 or RGB like rgb(44, 79, 145).');
+                }
+              }}
+              onFocus={() => setAccentError('')}
+              placeholder="#2C4F91 or rgb(44, 79, 145)"
+              autoComplete="off"
+              spellCheck={false}
+              aria-invalid={Boolean(accentError)}
+              aria-describedby={accentError ? 'accent-color-error' : 'accent-color-hint'}
+              className="mt-2 w-full rounded-lg border border-white/15 bg-white/[0.04] px-4 py-3 font-mono text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-[var(--sd-accent)] focus:ring-2 focus:ring-[var(--sd-accent)]/30"
+            />
+            {accentError ? (
+              <p id="accent-color-error" className="mt-2 text-xs text-red-300" role="alert">{accentError}</p>
+            ) : (
+              <p id="accent-color-hint" className="mt-2 text-xs text-white/40">Changes apply as soon as the value is valid.</p>
+            )}
+
+            <div className="mt-5 flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-3">
+              <span className="h-12 w-12 shrink-0 rounded-lg border border-white/15 shadow-inner" style={{ backgroundColor: accentColor }} aria-label={`Current accent color ${accentColor}`} />
+              <div className="min-w-0">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">Current accent</p>
+                <p className="mt-1 font-mono text-sm text-white">{accentColor}</p>
+              </div>
+              <span className="ml-auto rounded-md px-3 py-2 text-xs font-semibold text-white" style={{ backgroundColor: accentColor }}>Preview</span>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={resetAccent}
+                className="rounded-lg border border-white/20 px-4 py-2.5 text-xs font-semibold text-white/75 transition-colors hover:border-white/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sd-accent)]"
+              >
+                Reset to #2C4F91
+              </button>
+              <p className="text-[10px] text-white/35">Saved on this device</p>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
