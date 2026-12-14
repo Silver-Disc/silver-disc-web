@@ -956,6 +956,25 @@ const HeroAndTunnelExperience: React.FC = () => {
   const [webglFailed, setWebglFailed] = useState(false);
   const [heroSide, setHeroSide] = useState<'left' | 'center' | 'right'>('center');
   const heroSideRef = useRef<'left' | 'center' | 'right'>('center');
+  const featherDesktopRef = useRef<HTMLDivElement | null>(null);
+  const featherMobileRef = useRef<HTMLDivElement | null>(null);
+  const featherTargetRef = useRef(50);
+  const featherCurrentRef = useRef(50);
+
+  useEffect(() => {
+    let raf = 0;
+    const animateSeam = () => {
+      const current = featherCurrentRef.current;
+      const target = featherTargetRef.current;
+      const next = current + (target - current) * 0.14;
+      featherCurrentRef.current = Math.abs(target - next) < 0.015 ? target : next;
+      const value = `${featherCurrentRef.current.toFixed(3)}%`;
+      featherDesktopRef.current?.style.setProperty('--hero-split', value);
+      raf = requestAnimationFrame(animateSeam);
+    };
+    raf = requestAnimationFrame(animateSeam);
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   useEffect(() => {
     const canvas = dotCanvasRef.current;
@@ -1604,15 +1623,18 @@ const HeroAndTunnelExperience: React.FC = () => {
       <div
         className="sticky top-0 h-screen w-full overflow-hidden bg-black transition-colors duration-700"
         onPointerMove={(event) => {
-          if (stagePhase !== 'hero' || window.innerWidth < 768) return;
-          const x = event.clientX / window.innerWidth;
-          const nextSide: 'left' | 'center' | 'right' = x < 0.42 ? 'left' : x > 0.68 ? 'right' : 'center';
+          if (stagePhase !== 'hero' || window.innerWidth < 768 || event.pointerType === 'touch') return;
+          const x = THREE.MathUtils.clamp(event.clientX / window.innerWidth, 0, 1);
+          // The seam travels continuously opposite the pointer, matching the original left/right interaction.
+          featherTargetRef.current = 82 - x * 64;
+          const nextSide: 'left' | 'center' | 'right' = x < 0.48 ? 'left' : x > 0.52 ? 'right' : 'center';
           if (heroSideRef.current !== nextSide) {
             heroSideRef.current = nextSide;
             setHeroSide(nextSide);
           }
         }}
         onPointerLeave={() => {
+          featherTargetRef.current = 50;
           if (heroSideRef.current !== 'center') {
             heroSideRef.current = 'center';
             setHeroSide('center');
@@ -1620,30 +1642,30 @@ const HeroAndTunnelExperience: React.FC = () => {
         }}
       >
         {/* Feathered two-tone hero atmosphere, kept behind the transparent 3D canvas */}
-        <div
-          className="pointer-events-none absolute inset-0 z-0"
-          style={{
-            background: (() => {
-              const seam = heroSide === "left" ? 82 : heroSide === "right" ? 18 : 50;
-              if (window.innerWidth < 768) {
-                return `linear-gradient(180deg,
-                  #050505 0%,
-                  #050505 ${Math.max(0, seam - 1.1)}%,
-                  #777777 ${seam}%,
-                  #FFFFFF ${Math.min(100, seam + 1.1)}%,
-                  #FFFFFF 100%)`;
-              }
-              return `linear-gradient(90deg,
-                #050505 0%,
-                #050505 ${Math.max(0, seam - 1.1)}%,
-                #777777 ${seam}%,
-                #FFFFFF ${Math.min(100, seam + 1.1)}%,
-                #FFFFFF 100%)`;
-            })(),
-            opacity: Math.max(0, 1 - tunnelProgress / 0.18),
-            transition: "background 460ms cubic-bezier(0.2,0.85,0.25,1), opacity 180ms linear"
-          }}
-        />
+        <div className="pointer-events-none absolute inset-0 z-0" style={{ opacity: Math.max(0, 1 - tunnelProgress / 0.18), transition: 'opacity 180ms linear' }}>
+          {/* Desktop split: full-bleed black and white fields with a narrow, continuously animated seam. */}
+          <div
+            ref={featherDesktopRef}
+            className="absolute inset-0 hidden md:block"
+            style={{
+              backgroundColor: '#FFFFFF',
+              backgroundImage: 'linear-gradient(90deg, #050505 0%, #050505 calc(var(--hero-split, 50%) - 0.7%), #8A8A8A var(--hero-split, 50%), #FFFFFF calc(var(--hero-split, 50%) + 0.7%), #FFFFFF 100%)',
+              backgroundSize: '100% 100%',
+              backgroundRepeat: 'no-repeat'
+            }}
+          />
+          {/* Mobile keeps the same full-bleed split, rotated vertically. */}
+          <div
+            ref={featherMobileRef}
+            className="absolute inset-0 md:hidden"
+            style={{
+              backgroundColor: '#FFFFFF',
+              backgroundImage: 'linear-gradient(180deg, #050505 0%, #050505 49.3%, #8A8A8A 50%, #FFFFFF 50.7%, #FFFFFF 100%)',
+              backgroundSize: '100% 100%',
+              backgroundRepeat: 'no-repeat'
+            }}
+          />
+        </div>
         <canvas
           ref={dotCanvasRef}
           className="pointer-events-none absolute inset-0 z-[5] h-full w-full"
@@ -1679,7 +1701,7 @@ const HeroAndTunnelExperience: React.FC = () => {
           }}
         >
           <div
-            className={`pointer-events-auto absolute top-1/2 hidden w-[42vw] max-w-[620px] -translate-y-1/2 transition-all duration-[440ms] ease-[cubic-bezier(0.2,0.85,0.25,1)] md:block ${heroSide === 'left' ? 'left-[5vw] opacity-100' : 'left-[-24vw] opacity-35'}`}
+            className={`pointer-events-auto absolute top-1/2 hidden w-[42vw] max-w-[620px] -translate-y-1/2 transition-all duration-[440ms] ease-[cubic-bezier(0.2,0.85,0.25,1)] md:block ${heroSide === 'right' ? 'left-[-24vw] opacity-0' : 'left-[5vw] opacity-100'}`}
           >
 
             <h1 className="text-[clamp(3.5rem,8vw,7.5rem)] font-bold leading-[0.91] tracking-[-0.075em] text-white">
@@ -1749,7 +1771,7 @@ const HeroAndTunnelExperience: React.FC = () => {
             </div>
           </div>
           <div
-            className={`pointer-events-auto absolute right-[7vw] top-1/2 hidden w-[42vw] max-w-[620px] -translate-y-1/2 text-right transition-all duration-[440ms] ease-[cubic-bezier(0.2,0.85,0.25,1)] md:block ${heroSide === 'right' ? 'translate-x-0 opacity-100' : 'translate-x-[24vw] opacity-35'}`}
+            className={`pointer-events-auto absolute right-[7vw] top-1/2 hidden w-[42vw] max-w-[620px] -translate-y-1/2 text-right transition-all duration-[440ms] ease-[cubic-bezier(0.2,0.85,0.25,1)] md:block ${heroSide === 'left' ? 'translate-x-[24vw] opacity-0' : 'translate-x-0 opacity-100'}`}
           >
             <h1 className="text-[clamp(3.5rem,8vw,7.5rem)] font-bold leading-[0.91] tracking-[-0.075em] text-[#090909]">
               <span className="block">Build a brand.</span>
