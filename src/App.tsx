@@ -953,6 +953,8 @@ const HeroAndTunnelExperience: React.FC = () => {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [webglFailed, setWebglFailed] = useState(false);
+  const [heroSide, setHeroSide] = useState<'left' | 'right'>('left');
+  const heroSideRef = useRef<'left' | 'right'>('left');
 
   // UI HUD State synced via RAF without triggering heavy React trees
   const [stagePhase, setStagePhase] = useState<'hero' | 'reload' | 'tunnel' | 'exit'>('hero');
@@ -989,9 +991,11 @@ const HeroAndTunnelExperience: React.FC = () => {
 
     const scene = new THREE.Scene();
     const bgDark = new THREE.Color(0x000000);
+    const bgMaroon = new THREE.Color(0x2a0711);
     const bgBright = new THREE.Color(0xffffff);
     scene.background = bgDark.clone();
     const fog = new THREE.FogExp2(0x000000, 0.0082);
+    let heroThemeBlend = 0;
     scene.fog = fog;
 
     const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 260);
@@ -1241,8 +1245,10 @@ const HeroAndTunnelExperience: React.FC = () => {
       const startQuat = new THREE.Quaternion().setFromRotationMatrix(startBasis);
 
       // Compute Hero Pose (offset to the right on desktop, lower-center on mobile)
+      heroThemeBlend += ((heroSideRef.current === 'right' ? 1 : 0) - heroThemeBlend) * 0.055;
+      const heroDiskOffset = isMobile ? 0 : THREE.MathUtils.lerp(1.65, -1.65, heroThemeBlend);
       const heroRigPos = startFrame.pos.clone()
-        .addScaledVector(startFrame.B, isMobile ? 0 : 1.38)
+        .addScaledVector(startFrame.B, heroDiskOffset)
         .addScaledVector(startFrame.N, isMobile ? -0.62 : 0.04);
 
       const heroCamPos = startFrame.pos.clone()
@@ -1294,8 +1300,8 @@ const HeroAndTunnelExperience: React.FC = () => {
         const lookTarget = heroLookAt.clone().lerp(protagonistRig.position, reloadNorm);
         camera.lookAt(lookTarget);
 
-        scene.background = bgDark;
-        fog.color.copy(bgDark);
+        scene.background = bgDark.clone().lerp(bgMaroon, heroThemeBlend);
+        fog.color.copy(scene.background as THREE.Color);
       } else {
         // Phase 3 & 4: Full-Viewport Curved 3D Tunnel + Bright Exit Transition
         shutterGroup.position.y = 0;
@@ -1408,7 +1414,21 @@ const HeroAndTunnelExperience: React.FC = () => {
       aria-label="Silver Disc 3D Introduction and Tunnel"
     >
       {/* Sticky Full-Viewport Stage */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden bg-black">
+      <div
+        className="sticky top-0 h-screen w-full overflow-hidden bg-black transition-colors duration-700"
+        onPointerMove={(event) => {
+          if (stagePhase !== 'hero' || window.innerWidth < 768) return;
+          const nextSide = event.clientX < window.innerWidth / 2 ? 'left' : 'right';
+          if (heroSideRef.current !== nextSide) {
+            heroSideRef.current = nextSide;
+            setHeroSide(nextSide);
+          }
+        }}
+        onPointerLeave={() => {
+          heroSideRef.current = 'left';
+          setHeroSide('left');
+        }}
+      >
         {/* Continuous WebGL Canvas */}
         {!webglFailed ? (
           <canvas
@@ -1437,14 +1457,28 @@ const HeroAndTunnelExperience: React.FC = () => {
             transform: `translateY(${(1 - heroOpacity) * -28}px)`
           }}
         >
-          <div className="max-w-2xl">
+          <div
+            className="max-w-2xl transition-transform duration-700 ease-out"
+            style={{ transform: heroSide === 'left' ? 'translateX(5vw)' : 'translateX(-5vw)' }}
+          >
             <h1 className="text-[clamp(3.5rem,8vw,7.5rem)] font-bold leading-[0.91] tracking-[-0.075em] text-white">
-              <span className="block">Run the business.</span>
-              <span className="mt-1 block text-[#929292]">Not after it.</span>
+              {heroSide === 'left' ? (
+                <>
+                  <span className="block">Run the business.</span>
+                  <span className="mt-1 block text-[#929292]">Not after it.</span>
+                </>
+              ) : (
+                <>
+                  <span className="block">Build a brand.</span>
+                  <span className="mt-1 block text-[#f0a8b8]">Make it matter.</span>
+                </>
+              )}
             </h1>
 
             <p className="mt-7 max-w-2xl text-[clamp(1.35rem,2.5vw,2rem)] font-medium leading-[1.12] tracking-[-0.045em] text-[#E2E2E2] sm:mt-9">
-              Make your brand mean something.
+              {heroSide === 'left'
+                ? 'Systems that keep the business moving.'
+                : 'An identity people recognise and remember.'}
             </p>
 
             <div className="mt-12 flex flex-wrap items-start gap-10 sm:mt-14 sm:gap-14">
