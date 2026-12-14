@@ -1367,11 +1367,6 @@ const HeroAndTunnelExperience: React.FC = () => {
         shutterMat.color.set(currentAccent);
         lastShutterAccent = currentAccent;
       }
-      const currentAccent = getComputedStyle(document.documentElement).getPropertyValue('--sd-accent').trim();
-      if (currentAccent && currentAccent !== lastShutterAccent) {
-        shutterMat.color.set(currentAccent);
-        lastShutterAccent = currentAccent;
-      }
 
       // Choreography Breakdown:
       // [0.00 -> 0.14] Hero Stage: Cartridge framed on right, hero editorial copy prominent on left
@@ -1975,6 +1970,11 @@ const CylindricalWorkSection: React.FC = () => {
       prev = now;
       discGroup.rotation.z -= dt * 0.45;
       platterMat.uniforms.uSpinAngle.value = discGroup.rotation.z;
+      const currentAccent = getComputedStyle(document.documentElement).getPropertyValue('--sd-accent').trim();
+      if (currentAccent && currentAccent !== lastShutterAccent) {
+        shutterMat.color.set(currentAccent);
+        lastShutterAccent = currentAccent;
+      }
       cartridge.rotation.y = Math.sin(now * 0.0008) * 0.22;
       renderer.render(scene, camera);
     };
