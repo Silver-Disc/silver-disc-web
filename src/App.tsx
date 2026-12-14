@@ -956,7 +956,6 @@ const HeroAndTunnelExperience: React.FC = () => {
   const [webglFailed, setWebglFailed] = useState(false);
   const [heroSide, setHeroSide] = useState<'left' | 'center' | 'right'>('center');
   const heroSideRef = useRef<'left' | 'center' | 'right'>('center');
-  const heroSpinTargetRef = useRef(0);
 
   useEffect(() => {
     const canvas = dotCanvasRef.current;
@@ -1106,7 +1105,6 @@ const HeroAndTunnelExperience: React.FC = () => {
     scene.background = null;
     const fog = new THREE.FogExp2(0x000000, 0.0082);
     let heroThemeBlend = 0.5;
-    let heroSpinAngle = 0;
     scene.fog = fog;
 
     const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 260);
@@ -1357,8 +1355,7 @@ const HeroAndTunnelExperience: React.FC = () => {
 
       // Compute Hero Pose (offset to the right on desktop, lower-center on mobile)
       const heroBlendTarget = heroSideRef.current === 'left' ? 0 : heroSideRef.current === 'right' ? 1 : 0.5;
-      heroThemeBlend += (heroBlendTarget - heroThemeBlend) * 0.055;
-      heroSpinAngle += (heroSpinTargetRef.current - heroSpinAngle) * 0.055;
+      heroThemeBlend += (heroBlendTarget - heroThemeBlend) * 0.105;
       const heroDiskOffset = window.innerWidth < 768 ? 0 : THREE.MathUtils.lerp(2.15, -2.15, heroThemeBlend);
       const heroRigPos = startFrame.pos.clone()
         .addScaledVector(startFrame.B, heroDiskOffset)
@@ -1404,7 +1401,7 @@ const HeroAndTunnelExperience: React.FC = () => {
         cartridge.scale.setScalar(THREE.MathUtils.lerp(isMobile ? 1.05 : 1.32, 1.24, reloadNorm));
         cartridge.rotation.x = THREE.MathUtils.lerp(-0.18, -0.34, reloadNorm) + smoothY * 0.08;
         cartridge.rotation.y = THREE.MathUtils.lerp(-0.42, 0.0, reloadNorm) + smoothX * 0.14;
-        cartridge.rotation.z = THREE.MathUtils.lerp(0.06, 0.0, reloadNorm) - smoothX * 0.08 + heroSpinAngle;
+        cartridge.rotation.z = THREE.MathUtils.lerp(0.06, 0.0, reloadNorm) - smoothX * 0.08;
 
         camera.position.lerpVectors(heroCamPos, reloadCamPos, reloadNorm);
         camera.position.x += smoothX * 0.28;
@@ -1456,8 +1453,8 @@ const HeroAndTunnelExperience: React.FC = () => {
 
         // Bright transition at end of tunnel (0.88 -> 1.00)
         const brightBlend = THREE.MathUtils.smoothstep(currentProgress, 0.88, 1.0);
-        scene.background = bgDark.clone().lerp(bgBright, brightBlend);
-        fog.color.copy(scene.background as THREE.Color);
+        scene.background = null;
+        fog.color.copy(bgDark).lerp(bgBright, brightBlend);
         fog.density = THREE.MathUtils.lerp(0.0085, 0.024, brightBlend);
       }
 
@@ -1536,11 +1533,6 @@ const HeroAndTunnelExperience: React.FC = () => {
           if (heroSideRef.current !== nextSide) {
             const previousSide = heroSideRef.current;
             heroSideRef.current = nextSide;
-            if (nextSide !== 'center' && previousSide !== 'center') {
-              heroSpinTargetRef.current += nextSide === 'right' ? Math.PI * 2 : -Math.PI * 2;
-            } else if (nextSide !== 'center') {
-              heroSpinTargetRef.current += nextSide === 'right' ? Math.PI * 2 : -Math.PI * 2;
-            }
             setHeroSide(nextSide);
           }
         }}
@@ -1564,7 +1556,8 @@ const HeroAndTunnelExperience: React.FC = () => {
                 #FFFFFF ${Math.min(100, seam + 22)}%,
                 #FFFFFF 100%)`;
             })(),
-            transition: "background 900ms cubic-bezier(0.22,1,0.36,1)"
+            opacity: Math.max(0, 1 - tunnelProgress / 0.18),
+            transition: "background 460ms cubic-bezier(0.2,0.85,0.25,1), opacity 180ms linear"
           }}
         />
         <canvas
@@ -1602,7 +1595,7 @@ const HeroAndTunnelExperience: React.FC = () => {
           }}
         >
           <div
-            className={`pointer-events-auto absolute top-1/2 w-[42vw] max-w-[620px] -translate-y-1/2 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${heroSide === 'left' ? 'left-[5vw] opacity-100' : 'left-[-30vw] opacity-25'}`}
+            className={`pointer-events-auto absolute top-1/2 w-[42vw] max-w-[620px] -translate-y-1/2 transition-all duration-[440ms] ease-[cubic-bezier(0.2,0.85,0.25,1)] ${heroSide === 'left' ? 'left-[5vw] opacity-100' : 'left-[-24vw] opacity-35'}`}
           >
 
             <h1 className="text-[clamp(3.5rem,8vw,7.5rem)] font-bold leading-[0.91] tracking-[-0.075em] text-white">
@@ -1672,7 +1665,7 @@ const HeroAndTunnelExperience: React.FC = () => {
             </div>
           </div>
           <div
-            className={`pointer-events-auto absolute right-[7vw] top-1/2 w-[42vw] max-w-[620px] -translate-y-1/2 text-right transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${heroSide === 'right' ? 'translate-x-0 opacity-100' : 'translate-x-[30vw] opacity-25'}`}
+            className={`pointer-events-auto absolute right-[7vw] top-1/2 w-[42vw] max-w-[620px] -translate-y-1/2 text-right transition-all duration-[440ms] ease-[cubic-bezier(0.2,0.85,0.25,1)] ${heroSide === 'right' ? 'translate-x-0 opacity-100' : 'translate-x-[24vw] opacity-35'}`}
           >
             <h1 className="text-[clamp(3.5rem,8vw,7.5rem)] font-bold leading-[0.91] tracking-[-0.075em] text-[#090909]">
               <span className="block">Build a brand.</span>
