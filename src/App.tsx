@@ -1249,7 +1249,7 @@ const HeroAndTunnelExperience: React.FC = () => {
       // Compute Hero Pose (offset to the right on desktop, lower-center on mobile)
       heroThemeBlend += ((heroSideRef.current === 'right' ? 1 : 0) - heroThemeBlend) * 0.055;
       heroSpinAngle += (heroSpinTargetRef.current - heroSpinAngle) * 0.055;
-      const heroDiskOffset = isMobile ? 0 : THREE.MathUtils.lerp(2.15, -2.15, heroThemeBlend);
+      const heroDiskOffset = window.innerWidth < 768 ? 0 : THREE.MathUtils.lerp(2.15, -2.15, heroThemeBlend);
       const heroRigPos = startFrame.pos.clone()
         .addScaledVector(startFrame.B, heroDiskOffset)
         .addScaledVector(startFrame.N, isMobile ? -0.62 : 0.04);
@@ -1464,9 +1464,9 @@ const HeroAndTunnelExperience: React.FC = () => {
             transition: 'opacity 500ms ease, transform 500ms ease'
           }}
         >
-          <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-white/35 shadow-[0_0_14px_rgba(255,255,255,0.12)]" />
+          <div className="absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 bg-white/35 shadow-[0_0_14px_rgba(255,255,255,0.12)] md:block" />
           <div
-            className={`absolute top-1/2 w-[42vw] max-w-[620px] -translate-y-1/2 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${heroSide === 'left' ? 'left-[7vw] opacity-100' : 'left-[-42vw] opacity-0'}`}
+            className={`pointer-events-auto absolute top-1/2 w-[42vw] max-w-[620px] -translate-y-1/2 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${heroSide === 'left' ? 'left-[7vw] opacity-100' : 'left-[-42vw] opacity-0'}`}
           >
 
             <h1 className="text-[clamp(3.5rem,8vw,7.5rem)] font-bold leading-[0.91] tracking-[-0.075em] text-white">
