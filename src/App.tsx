@@ -1376,7 +1376,7 @@ const HeroAndTunnelExperience: React.FC = () => {
         .addScaledVector(startFrame.T, -4.2)
         .addScaledVector(startFrame.N, 0.72);
 
-      if (currentProgress < 0.28) {
+      if (currentProgress < 0.38) {
         // Phase 1 & 2: Hero -> Mechanical Reload
         const reloadNorm = THREE.MathUtils.smoothstep(currentProgress, 0.10, 0.26);
 
@@ -1409,6 +1409,80 @@ const HeroAndTunnelExperience: React.FC = () => {
         camera.up.copy(startFrame.N);
         const lookTarget = heroLookAt.clone().lerp(protagonistRig.position, reloadNorm);
         camera.lookAt(lookTarget);
+
+        // Ease the reload pose into the live tunnel chase pose instead of swapping
+        // camera frames at a single scroll threshold. The final blended pose uses
+        // the exact same path sample and chase-camera equations as the tunnel phase.
+        const handoff = THREE.MathUtils.smoothstep(currentProgress, 0.24, 0.38);
+        if (handoff > 0) {
+          const tunnelNorm = THREE.MathUtils.clamp((currentProgress - 0.28) / 0.72, 0, 1);
+          const discU = 0.02 + tunnelNorm * 0.94;
+          const totalLen = spline.getLength();
+          const chaseU = THREE.MathUtils.clamp(discU - 4.2 / totalLen, 0.005, 0.95);
+          const aheadU = THREE.MathUtils.clamp(discU + 0.045, 0.02, 0.995);
+
+          const discFrame = sampleFrame(discU);
+          const camFrame = sampleFrame(chaseU);
+          const aheadFrame = sampleFrame(aheadU);
+          const hoverY = prefersReducedMotion ? 0 : Math.sin(now * 0.003) * 0.05;
+
+          const tunnelRigPos = discFrame.pos.clone()
+            .addScaledVector(discFrame.N, -0.56 + hoverY);
+          const tunnelBasis = new THREE.Matrix4().makeBasis(
+            discFrame.B, discFrame.N, discFrame.T.clone().negate()
+          );
+          const tunnelRigQuat = new THREE.Quaternion().setFromRotationMatrix(tunnelBasis);
+
+          const tunnelCamPos = camFrame.pos.clone()
+            .addScaledVector(camFrame.N, 0.90 - smoothY * 0.45)
+            .addScaledVector(camFrame.B, smoothX * 1.05);
+          const tunnelLookTarget = tunnelRigPos.clone()
+            .lerp(aheadFrame.pos, 0.42)
+            .addScaledVector(discFrame.N, 0.20)
+            .addScaledVector(discFrame.B, smoothX * 0.75);
+
+          protagonistRig.position.lerp(tunnelRigPos, handoff);
+          protagonistRig.quaternion.slerp(tunnelRigQuat, handoff);
+
+          cartridge.scale.setScalar(THREE.MathUtils.lerp(
+            THREE.MathUtils.lerp(isMobile ? 1.05 : 1.32, 1.24, reloadNorm),
+            1.24,
+            handoff
+          ));
+          cartridge.rotation.x = THREE.MathUtils.lerp(
+            THREE.MathUtils.lerp(-0.18, -0.34, reloadNorm) + smoothY * 0.08,
+            -0.34 + smoothY * 0.12,
+            handoff
+          );
+          cartridge.rotation.y = THREE.MathUtils.lerp(
+            THREE.MathUtils.lerp(-0.42, 0.0, reloadNorm) + smoothX * 0.14,
+            smoothX * 0.22,
+            handoff
+          );
+          cartridge.rotation.z = THREE.MathUtils.lerp(
+            THREE.MathUtils.lerp(0.06, 0.0, reloadNorm) - smoothX * 0.08,
+            -smoothX * 0.14,
+            handoff
+          );
+
+          camera.position.lerp(tunnelCamPos, handoff);
+          const tunnelUp = camFrame.N;
+          camera.up.copy(startFrame.N).lerp(tunnelUp, handoff).normalize();
+          const blendedLookTarget = lookTarget.clone().lerp(tunnelLookTarget, handoff);
+          camera.lookAt(blendedLookTarget);
+
+          // Fade the mechanical shutter and reveal the corridor in step with the
+          // physical camera hand-off. At handoff=1 these match the tunnel phase.
+          shutterGroup.position.y *= 1 - handoff;
+          const tunnelReveal = THREE.MathUtils.smoothstep(currentProgress, 0.18, 0.38);
+          tunnelGroup.visible = tunnelReveal > 0.01;
+          tunnelGroup.scale.setScalar(0.75 + tunnelReveal * 0.25);
+          fog.density = THREE.MathUtils.lerp(
+            THREE.MathUtils.lerp(0.032, 0.0085, THREE.MathUtils.smoothstep(currentProgress, 0.18, 0.28)),
+            0.0085,
+            handoff
+          );
+        }
 
         scene.background = null;
         fog.color.copy(bgDark).lerp(bgMaroon, heroThemeBlend);
@@ -1686,8 +1760,8 @@ const HeroAndTunnelExperience: React.FC = () => {
                 <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#D4D4D4]">Explore work</span>
               </a>
               <a href="#contact" onClick={(event) => { event.preventDefault(); const dial = event.currentTarget.querySelector('[data-brand-dial]') as HTMLElement | null; if (dial) dial.style.transform = 'rotate(-38deg)'; window.setTimeout(() => { window.location.hash = 'contact'; }, 260); }} className="pointer-events-auto group flex w-[104px] flex-col items-center gap-4 text-center text-[#24101D]" aria-label="Start a conversation">
-                <span className="relative flex h-[92px] w-[92px] items-center justify-center rounded-full border border-[#E8C2D0] bg-[conic-gradient(from_20deg,#E9B2C4,#8E2948,#4B1028,#D78BA7,#E9B2C4)] shadow-[inset_0_2px_8px_rgba(255,255,255,0.65),0_12px_28px_rgba(40,0,25,0.35)] transition-transform duration-300 group-hover:scale-105">
-                  <span data-brand-dial className="relative flex h-[66px] w-[66px] items-center justify-center rounded-full border-[3px] border-[#E8C2D0] bg-[radial-gradient(circle_at_35%_25%,#F1DCE4,#B85C7C_35%,#641D39_78%,#2B0918)] shadow-[inset_0_3px_8px_rgba(255,255,255,0.7),inset_0_-7px_10px_rgba(40,0,25,0.55)] transition-transform duration-300 ease-out">
+                <span className="relative flex h-[88px] w-[88px] items-center justify-center rounded-full border border-[#777] bg-[radial-gradient(circle_at_32%_25%,#777_0%,#3b3b3b_18%,#171717_58%,#090909_100%)] shadow-[inset_0_2px_3px_rgba(255,255,255,0.28),inset_0_-5px_9px_rgba(0,0,0,0.9),0_8px_18px_rgba(0,0,0,0.65)] transition-[filter] duration-200 group-hover:brightness-125">
+                  <span data-brand-dial className="relative flex h-[58px] w-[58px] items-center justify-center rounded-full border border-[#999] bg-[conic-gradient(from_20deg,#666,#242424,#777,#292929,#666)] shadow-[inset_0_2px_3px_rgba(255,255,255,0.35),0_2px_5px_rgba(0,0,0,0.8)] transition-transform duration-[420ms] ease-out">
                     <span className="absolute inset-[5px] rounded-full border border-white/10" />
                     <span className="absolute inset-[9px] rounded-full border border-dashed border-white/15" />
                     <span className="absolute left-1/2 top-[5px] h-[13px] w-[3px] -translate-x-1/2 rounded-full bg-white shadow-[0_0_5px_rgba(255,255,255,0.8)]" />
