@@ -1445,13 +1445,21 @@ const HeroAndTunnelExperience: React.FC = () => {
       >
         {/* Feathered two-tone hero atmosphere, kept behind the transparent 3D canvas */}
         <div
-          className="pointer-events-none absolute inset-0 z-0 transition-[background] duration-1000 ease-out"
+          className="pointer-events-none absolute inset-0 z-0"
           style={{
-            background: heroSide === "left"
-              ? "radial-gradient(ellipse 88% 130% at 4% 50%, #050505 0%, #080507 42%, #210916 72%, #3A1023 100%)"
-              : heroSide === "right"
-                ? "radial-gradient(ellipse 88% 130% at 96% 50%, #050505 0%, #10060B 28%, #310D1D 62%, #4A1028 100%)"
-                : "linear-gradient(90deg, #050505 0%, #0A0608 27%, #1B0912 43%, #2B0B19 58%, #3A1023 76%, #421126 100%)"
+            background: (() => {
+              const seam = heroSide === "left" ? 78 : heroSide === "right" ? 22 : 50;
+              return `linear-gradient(90deg,
+                #050505 0%,
+                #080507 ${Math.max(0, seam - 25)}%,
+                #16070D ${Math.max(0, seam - 14)}%,
+                #35101F ${Math.max(0, seam - 5)}%,
+                #641B35 ${seam}%,
+                #35101F ${Math.min(100, seam + 5)}%,
+                #4B1028 ${Math.min(100, seam + 14)}%,
+                #6B1D39 100%)`;
+            })(),
+            transition: "background 900ms cubic-bezier(0.22,1,0.36,1)"
           }}
         />
         {/* Continuous WebGL Canvas */}
@@ -1575,11 +1583,11 @@ const HeroAndTunnelExperience: React.FC = () => {
                 <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#2A1020]">Explore work</span>
               </a>
               <a href="#contact" onClick={(event) => { event.preventDefault(); const dial = event.currentTarget.querySelector('[data-brand-dial]') as HTMLElement | null; if (dial) dial.style.transform = 'rotate(-38deg)'; window.setTimeout(() => { window.location.hash = 'contact'; }, 260); }} className="pointer-events-auto group flex w-[104px] flex-col items-center gap-4 text-center text-[#24101D]" aria-label="Start a conversation">
-                <span className="relative flex h-[92px] w-[92px] items-center justify-center rounded-[30%] border border-[#FFB3D7] bg-[conic-gradient(from_20deg,#FFB3D7,#FF4FA3,#8D1B73,#FFB3D7,#FF4FA3)] shadow-[inset_0_2px_8px_rgba(255,255,255,0.65),0_12px_28px_rgba(40,0,25,0.35)] transition-transform duration-300 group-hover:scale-105">
-                  <span data-brand-dial className="relative flex h-[66px] w-[66px] items-center justify-center rounded-full border-[3px] border-[#FFE0EF] bg-[radial-gradient(circle_at_35%_25%,#FFF1F8,#F06BAE_35%,#8E1B66_78%,#4A0C3B)] shadow-[inset_0_3px_8px_rgba(255,255,255,0.7),inset_0_-7px_10px_rgba(40,0,25,0.55)] transition-transform duration-300 ease-out">
+                <span className="relative flex h-[92px] w-[92px] items-center justify-center rounded-full border border-[#E8C2D0] bg-[conic-gradient(from_20deg,#E9B2C4,#8E2948,#4B1028,#D78BA7,#E9B2C4)] shadow-[inset_0_2px_8px_rgba(255,255,255,0.65),0_12px_28px_rgba(40,0,25,0.35)] transition-transform duration-300 group-hover:scale-105">
+                  <span data-brand-dial className="relative flex h-[66px] w-[66px] items-center justify-center rounded-full border-[3px] border-[#E8C2D0] bg-[radial-gradient(circle_at_35%_25%,#F1DCE4,#B85C7C_35%,#641D39_78%,#2B0918)] shadow-[inset_0_3px_8px_rgba(255,255,255,0.7),inset_0_-7px_10px_rgba(40,0,25,0.55)] transition-transform duration-300 ease-out">
                     <span className="absolute inset-[8px] rounded-full border border-dashed border-white/80" />
                     <span className="absolute left-1/2 top-[3px] h-[15px] w-[4px] -translate-x-1/2 rounded-full bg-white shadow-[0_0_8px_white]" />
-                    <span className="h-3 w-3 rounded-full border-2 border-white bg-[#B91C70]" />
+                    <span className="h-3 w-3 rounded-full border-2 border-white bg-[#6E1E3B]" />
                   </span>
                 </span>
                 <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#2A1020]">Talk to us</span>
