@@ -705,12 +705,13 @@ function buildProceduralCartridge(renderer: THREE.WebGLRenderer) {
   // Sliding Brushed Stainless Steel Shutter Assembly (3-notch profile)
   const shutterGroup = new THREE.Group();
   const shutterMat = new THREE.MeshPhysicalMaterial({
-    color: 0xd0d0d0,
+    color: 0xffffff,
     map: shutterTex,
-    roughness: 0.32,
-    metalness: 0.56,
-    clearcoat: 0.30,
-    envMapIntensity: 1.15
+    roughness: 0.27,
+    metalness: 0.82,
+    clearcoat: 0.48,
+    clearcoatRoughness: 0.22,
+    envMapIntensity: 1.35
   });
 
   const shShape = new THREE.Shape();
@@ -913,7 +914,7 @@ function buildProceduralCartridge(renderer: THREE.WebGLRenderer) {
   spindleBore.position.z = 0.006;
   discGroup.add(spindleBore);
 
-  return { cartridge, shutterGroup, discGroup, platterMat };
+  return { cartridge, shutterGroup, discGroup, platterMat, shutterMat };
 }
 
 function createMonochromeStudioEnv(renderer: THREE.WebGLRenderer) {
@@ -1142,7 +1143,8 @@ const HeroAndTunnelExperience: React.FC = () => {
     const protagonistRig = new THREE.Group();
     scene.add(protagonistRig);
 
-    const { cartridge, shutterGroup, discGroup, platterMat } = buildProceduralCartridge(renderer);
+    const { cartridge, shutterGroup, discGroup, platterMat, shutterMat } = buildProceduralCartridge(renderer);
+    let lastShutterAccent = '';
     protagonistRig.add(cartridge);
 
     const heroKey = new THREE.PointLight(0xffffff, 2.8, 16, 1.4);
@@ -1360,6 +1362,16 @@ const HeroAndTunnelExperience: React.FC = () => {
       const spinSpeed = prefersReducedMotion ? 0.35 : 1.15 + currentProgress * 1.8;
       discGroup.rotation.z -= dt * spinSpeed;
       platterMat.uniforms.uSpinAngle.value = discGroup.rotation.z;
+      const currentAccent = getComputedStyle(document.documentElement).getPropertyValue('--sd-accent').trim();
+      if (currentAccent && currentAccent !== lastShutterAccent) {
+        shutterMat.color.set(currentAccent);
+        lastShutterAccent = currentAccent;
+      }
+      const currentAccent = getComputedStyle(document.documentElement).getPropertyValue('--sd-accent').trim();
+      if (currentAccent && currentAccent !== lastShutterAccent) {
+        shutterMat.color.set(currentAccent);
+        lastShutterAccent = currentAccent;
+      }
 
       // Choreography Breakdown:
       // [0.00 -> 0.14] Hero Stage: Cartridge framed on right, hero editorial copy prominent on left
@@ -1946,7 +1958,8 @@ const CylindricalWorkSection: React.FC = () => {
     keyLight.position.set(2, 4, 6);
     scene.add(keyLight, new THREE.AmbientLight(0xffffff, 0.45));
 
-    const { cartridge, discGroup, platterMat } = buildProceduralCartridge(renderer);
+    const { cartridge, discGroup, platterMat, shutterMat } = buildProceduralCartridge(renderer);
+    let lastShutterAccent = '';
     cartridge.scale.setScalar(0.92);
     scene.add(cartridge);
 
