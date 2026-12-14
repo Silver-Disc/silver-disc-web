@@ -1597,7 +1597,7 @@ const HeroAndTunnelExperience: React.FC = () => {
     <section
       id="top"
       ref={trackRef}
-      className="relative h-[460vh] w-full bg-black text-white"
+      className="relative h-[380vh] w-full bg-black text-white md:h-[460vh]"
       aria-label="Silver Disc 3D Introduction and Tunnel"
     >
       {/* Sticky Full-Viewport Stage */}
@@ -1625,11 +1625,19 @@ const HeroAndTunnelExperience: React.FC = () => {
           style={{
             background: (() => {
               const seam = heroSide === "left" ? 82 : heroSide === "right" ? 18 : 50;
+              if (window.innerWidth < 768) {
+                return `linear-gradient(180deg,
+                  #050505 0%,
+                  #050505 ${Math.max(0, seam - 1.1)}%,
+                  #777777 ${seam}%,
+                  #FFFFFF ${Math.min(100, seam + 1.1)}%,
+                  #FFFFFF 100%)`;
+              }
               return `linear-gradient(90deg,
                 #050505 0%,
-                #050505 ${Math.max(0, seam - 22)}%,
+                #050505 ${Math.max(0, seam - 1.1)}%,
                 #777777 ${seam}%,
-                #FFFFFF ${Math.min(100, seam + 22)}%,
+                #FFFFFF ${Math.min(100, seam + 1.1)}%,
                 #FFFFFF 100%)`;
             })(),
             opacity: Math.max(0, 1 - tunnelProgress / 0.18),
@@ -1671,7 +1679,7 @@ const HeroAndTunnelExperience: React.FC = () => {
           }}
         >
           <div
-            className={`pointer-events-auto absolute top-1/2 w-[42vw] max-w-[620px] -translate-y-1/2 transition-all duration-[440ms] ease-[cubic-bezier(0.2,0.85,0.25,1)] ${heroSide === 'left' ? 'left-[5vw] opacity-100' : 'left-[-24vw] opacity-35'}`}
+            className={`pointer-events-auto absolute top-1/2 hidden w-[42vw] max-w-[620px] -translate-y-1/2 transition-all duration-[440ms] ease-[cubic-bezier(0.2,0.85,0.25,1)] md:block ${heroSide === 'left' ? 'left-[5vw] opacity-100' : 'left-[-24vw] opacity-35'}`}
           >
 
             <h1 className="text-[clamp(3.5rem,8vw,7.5rem)] font-bold leading-[0.91] tracking-[-0.075em] text-white">
@@ -1741,7 +1749,7 @@ const HeroAndTunnelExperience: React.FC = () => {
             </div>
           </div>
           <div
-            className={`pointer-events-auto absolute right-[7vw] top-1/2 w-[42vw] max-w-[620px] -translate-y-1/2 text-right transition-all duration-[440ms] ease-[cubic-bezier(0.2,0.85,0.25,1)] ${heroSide === 'right' ? 'translate-x-0 opacity-100' : 'translate-x-[24vw] opacity-35'}`}
+            className={`pointer-events-auto absolute right-[7vw] top-1/2 hidden w-[42vw] max-w-[620px] -translate-y-1/2 text-right transition-all duration-[440ms] ease-[cubic-bezier(0.2,0.85,0.25,1)] md:block ${heroSide === 'right' ? 'translate-x-0 opacity-100' : 'translate-x-[24vw] opacity-35'}`}
           >
             <h1 className="text-[clamp(3.5rem,8vw,7.5rem)] font-bold leading-[0.91] tracking-[-0.075em] text-[#090909]">
               <span className="block">Build a brand.</span>
@@ -1772,6 +1780,31 @@ const HeroAndTunnelExperience: React.FC = () => {
                   </span>
                 </span>
                 <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#2A1020]">Talk to us</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Mobile editorial layout: two clear stacked panels around the 3D object */}
+          <div className="pointer-events-auto absolute inset-x-0 top-0 z-30 flex h-full flex-col justify-between px-5 pb-[7vh] pt-[15vh] md:hidden">
+            <div className="max-w-[19rem]">
+              <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.22em] text-white/60">Silver Disc · Core Systems</p>
+              <h1 className="text-[clamp(2.25rem,10vw,3.35rem)] font-bold leading-[0.9] tracking-[-0.075em] text-white">
+                Run the business.<br /><span className="text-white/55">Not after it.</span>
+              </h1>
+              <p className="mt-3 max-w-[15rem] text-sm leading-snug text-white/75">Systems that keep the business moving.</p>
+              <a href="#work" className="mt-4 inline-flex min-h-10 items-center border border-white/60 px-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-white">
+                Explore work <span className="ml-3" aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div className="ml-auto max-w-[19rem] text-right">
+              <p className="mb-2 text-[9px] font-semibold uppercase tracking-[0.22em] text-black/55">Meancore · Brand Studio</p>
+              <h2 className="text-[clamp(2.1rem,9.2vw,3.15rem)] font-bold leading-[0.9] tracking-[-0.075em] text-black">
+                Build a brand.<br /><span className="text-black/55">Make it matter.</span>
+              </h2>
+              <p className="mt-3 ml-auto max-w-[15rem] text-sm leading-snug text-black/75">An identity people recognise and remember.</p>
+              <a href="#contact" className="mt-4 inline-flex min-h-10 items-center border border-black/60 px-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-black">
+                Talk to us <span className="ml-3" aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
