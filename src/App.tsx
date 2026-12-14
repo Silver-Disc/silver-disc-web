@@ -977,6 +977,7 @@ const HeroAndTunnelExperience: React.FC = () => {
       renderer = new THREE.WebGLRenderer({
         canvas,
         antialias: true,
+        alpha: true,
         powerPreference: 'high-performance'
       });
     } catch {
@@ -994,7 +995,7 @@ const HeroAndTunnelExperience: React.FC = () => {
     const bgDark = new THREE.Color(0x000000);
     const bgMaroon = new THREE.Color(0x2a0711);
     const bgBright = new THREE.Color(0xffffff);
-    scene.background = bgDark.clone();
+    scene.background = null;
     const fog = new THREE.FogExp2(0x000000, 0.0082);
     let heroThemeBlend = 0.5;
     let heroSpinAngle = 0;
@@ -1304,8 +1305,8 @@ const HeroAndTunnelExperience: React.FC = () => {
         const lookTarget = heroLookAt.clone().lerp(protagonistRig.position, reloadNorm);
         camera.lookAt(lookTarget);
 
-        scene.background = bgDark.clone().lerp(bgMaroon, heroThemeBlend);
-        fog.color.copy(scene.background as THREE.Color);
+        scene.background = null;
+        fog.color.copy(bgDark).lerp(bgMaroon, heroThemeBlend);
       } else {
         // Phase 3 & 4: Full-Viewport Curved 3D Tunnel + Bright Exit Transition
         shutterGroup.position.y = 0;
@@ -1442,11 +1443,22 @@ const HeroAndTunnelExperience: React.FC = () => {
           }
         }}
       >
+        {/* Feathered two-tone hero atmosphere, kept behind the transparent 3D canvas */}
+        <div
+          className="pointer-events-none absolute inset-0 z-0 transition-[background] duration-1000 ease-out"
+          style={{
+            background: heroSide === "left"
+              ? "radial-gradient(ellipse 88% 130% at 4% 50%, #050505 0%, #080507 42%, #210916 72%, #3A1023 100%)"
+              : heroSide === "right"
+                ? "radial-gradient(ellipse 88% 130% at 96% 50%, #050505 0%, #10060B 28%, #310D1D 62%, #4A1028 100%)"
+                : "linear-gradient(90deg, #050505 0%, #0A0608 27%, #1B0912 43%, #2B0B19 58%, #3A1023 76%, #421126 100%)"
+          }}
+        />
         {/* Continuous WebGL Canvas */}
         {!webglFailed ? (
           <canvas
             ref={canvasRef}
-            className="absolute inset-0 h-full w-full block"
+            className="absolute inset-0 z-10 h-full w-full block"
             aria-label="Interactive 3D Silver Disc optical cartridge and curved tunnel"
           />
         ) : (
@@ -1463,14 +1475,13 @@ const HeroAndTunnelExperience: React.FC = () => {
 
         {/* STAGE 1: HERO EDITORIAL OVERLAY */}
         <div
-          className="pointer-events-none absolute inset-0 z-10"
+          className="pointer-events-none absolute inset-0 z-20"
           style={{
             opacity: heroOpacity,
             transform: `translateY(${(1 - heroOpacity) * -28}px)`,
             transition: 'opacity 500ms ease, transform 500ms ease'
           }}
         >
-          <div className="absolute right-0 top-0 h-full w-1/2 bg-[#E52E8A] transition-opacity duration-700" style={{ opacity: heroSide === "left" ? 0 : 1 }} />
           <div className="absolute top-0 hidden h-full w-px bg-white/70 shadow-[0_0_18px_rgba(255,255,255,0.35)] transition-[left] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] md:block" style={{ left: heroSide === "left" ? "98%" : heroSide === "right" ? "2%" : "50%" }} />
           <div
             className={`pointer-events-auto absolute top-1/2 w-[42vw] max-w-[620px] -translate-y-1/2 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${heroSide === 'right' ? 'left-[-42vw] opacity-0' : 'left-[5vw] opacity-100'}`}
@@ -1554,11 +1565,11 @@ const HeroAndTunnelExperience: React.FC = () => {
             </p>
             <div className="mt-12 flex flex-wrap justify-end gap-10 sm:mt-14 sm:gap-14">
               <a href="#work" onClick={(event) => { event.preventDefault(); const dial = event.currentTarget.querySelector('[data-brand-dial]') as HTMLElement | null; if (dial) dial.style.transform = 'rotate(38deg)'; window.setTimeout(() => { window.location.hash = 'work'; }, 260); }} className="pointer-events-auto group flex w-[104px] flex-col items-center gap-4 text-center text-[#24101D]" aria-label="Explore the work">
-                <span className="relative flex h-[92px] w-[92px] items-center justify-center rounded-[30%] border border-[#FFB3D7] bg-[conic-gradient(from_20deg,#FFB3D7,#FF4FA3,#8D1B73,#FFB3D7,#FF4FA3)] shadow-[inset_0_2px_8px_rgba(255,255,255,0.65),0_12px_28px_rgba(40,0,25,0.35)] transition-transform duration-300 group-hover:scale-105">
-                  <span data-brand-dial className="relative flex h-[66px] w-[66px] items-center justify-center rounded-full border-[3px] border-[#FFE0EF] bg-[radial-gradient(circle_at_35%_25%,#FFF1F8,#F06BAE_35%,#8E1B66_78%,#4A0C3B)] shadow-[inset_0_3px_8px_rgba(255,255,255,0.7),inset_0_-7px_10px_rgba(40,0,25,0.55)] transition-transform duration-300 ease-out">
+                <span className="relative flex h-[92px] w-[92px] items-center justify-center rounded-full border border-[#FFB3D7] bg-[conic-gradient(from_20deg,#E9B2C4,#8E2948,#4B1028,#D78BA7,#E9B2C4)] shadow-[inset_0_2px_8px_rgba(255,255,255,0.65),0_12px_28px_rgba(40,0,25,0.35)] transition-transform duration-300 group-hover:scale-105">
+                  <span data-brand-dial className="relative flex h-[66px] w-[66px] items-center justify-center rounded-full border-[3px] border-[#E8C2D0] bg-[radial-gradient(circle_at_35%_25%,#F1DCE4,#B85C7C_35%,#641D39_78%,#2B0918)] shadow-[inset_0_3px_8px_rgba(255,255,255,0.7),inset_0_-7px_10px_rgba(40,0,25,0.55)] transition-transform duration-300 ease-out">
                     <span className="absolute inset-[8px] rounded-full border border-dashed border-white/80" />
-                    <span className="absolute left-1/2 top-[3px] h-[15px] w-[4px] -translate-x-1/2 rounded-full bg-white shadow-[0_0_8px_white]" />
-                    <span className="h-3 w-3 rounded-full border-2 border-white bg-[#B91C70]" />
+                    <span className="absolute left-1/2 top-[3px] h-[15px] w-[4px] -translate-x-1/2 rounded-full bg-white shadow-[0_0_8px_#E8C2D0]" />
+                    <span className="h-3 w-3 rounded-full border-2 border-white bg-[#6E1E3B]" />
                   </span>
                 </span>
                 <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#2A1020]">Explore work</span>
