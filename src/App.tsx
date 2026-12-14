@@ -1531,7 +1531,6 @@ const HeroAndTunnelExperience: React.FC = () => {
           const x = event.clientX / window.innerWidth;
           const nextSide: 'left' | 'center' | 'right' = x < 0.42 ? 'left' : x > 0.68 ? 'right' : 'center';
           if (heroSideRef.current !== nextSide) {
-            const previousSide = heroSideRef.current;
             heroSideRef.current = nextSide;
             setHeroSide(nextSide);
           }
