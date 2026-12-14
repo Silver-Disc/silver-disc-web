@@ -1625,9 +1625,10 @@ const HeroAndTunnelExperience: React.FC = () => {
         onPointerMove={(event) => {
           if (stagePhase !== 'hero' || window.innerWidth < 768 || event.pointerType === 'touch') return;
           const x = THREE.MathUtils.clamp(event.clientX / window.innerWidth, 0, 1);
-          // The seam travels continuously opposite the pointer, matching the original left/right interaction.
-          featherTargetRef.current = 82 - x * 64;
-          const nextSide: 'left' | 'center' | 'right' = x < 0.48 ? 'left' : x > 0.52 ? 'right' : 'center';
+          // Left half becomes a full black field, right half a full white field.
+          // The narrow split is reserved for the centered composition.
+          const nextSide: 'left' | 'center' | 'right' = x < 0.44 ? 'left' : x > 0.56 ? 'right' : 'center';
+          featherTargetRef.current = nextSide === 'left' ? 100 : nextSide === 'right' ? 0 : 50;
           if (heroSideRef.current !== nextSide) {
             heroSideRef.current = nextSide;
             setHeroSide(nextSide);
@@ -1705,23 +1706,14 @@ const HeroAndTunnelExperience: React.FC = () => {
           >
 
             <h1 className="text-[clamp(3.5rem,8vw,7.5rem)] font-bold leading-[0.91] tracking-[-0.075em] text-white">
-              {heroSide === 'left' ? (
-                <>
-                  <span className="block">Run the business.</span>
-                  <span className="mt-1 block text-[#929292]">Not after it.</span>
-                </>
-              ) : (
-                <>
-                  <span className="block">Build a brand.</span>
-                  <span className="mt-1 block text-[#f0a8b8]">Make it matter.</span>
-                </>
-              )}
+              <>
+                <span className="block">Run the business.</span>
+                <span className="mt-1 block text-[#929292]">Not after it.</span>
+              </>
             </h1>
 
             <p className="mt-7 max-w-2xl text-[clamp(1.35rem,2.5vw,2rem)] font-medium leading-[1.12] tracking-[-0.045em] text-[#E2E2E2] sm:mt-9">
-              {heroSide === 'left'
-                ? 'Systems that keep the business moving.'
-                : 'An identity people recognise and remember.'}
+              Systems that keep the business moving.
             </p>
 
             <div className="mt-12 flex flex-wrap items-start gap-10 sm:mt-14 sm:gap-14">
@@ -1736,15 +1728,15 @@ const HeroAndTunnelExperience: React.FC = () => {
                 className="group flex w-[104px] flex-col items-center gap-4 text-center text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 aria-label="Explore the work"
               >
-                <span className="relative flex h-[88px] w-[88px] items-center justify-center rounded-full border border-[#777] bg-[radial-gradient(circle_at_32%_25%,#777_0%,#3b3b3b_18%,#171717_58%,#090909_100%)] shadow-[inset_0_2px_3px_rgba(255,255,255,0.28),inset_0_-5px_9px_rgba(0,0,0,0.9),0_8px_18px_rgba(0,0,0,0.65)] transition-[filter] duration-200 group-hover:brightness-125">
+                <span className="relative flex h-[88px] w-[88px] items-center justify-center rounded-full border-2 border-[#F5F5F5] bg-[radial-gradient(circle_at_32%_25%,#FFFFFF_0%,#D8D8D8_24%,#858585_68%,#424242_100%)] shadow-[inset_0_2px_4px_rgba(255,255,255,0.9),inset_0_-5px_9px_rgba(0,0,0,0.55),0_10px_24px_rgba(0,0,0,0.55)] transition-[filter] duration-200 group-hover:brightness-110">
                   <span className="absolute inset-[5px] rounded-full border border-white/10" />
                   <span className="absolute inset-[9px] rounded-full border border-dashed border-white/15" />
-                  <span data-dial className="relative flex h-[58px] w-[58px] items-center justify-center rounded-full border border-[#999] bg-[conic-gradient(from_20deg,#666,#242424,#777,#292929,#666)] shadow-[inset_0_2px_3px_rgba(255,255,255,0.35),0_2px_5px_rgba(0,0,0,0.8)] transition-transform duration-[420ms] ease-out">
-                    <span className="absolute left-1/2 top-[5px] h-[13px] w-[3px] -translate-x-1/2 rounded-full bg-white shadow-[0_0_5px_rgba(255,255,255,0.8)]" />
+                  <span data-dial className="relative flex h-[58px] w-[58px] items-center justify-center rounded-full border-2 border-[#303030] bg-[conic-gradient(from_20deg,#FAFAFA,#A0A0A0,#F5F5F5,#777777,#FAFAFA)] shadow-[inset_0_2px_4px_rgba(255,255,255,0.9),0_2px_8px_rgba(0,0,0,0.55)] transition-transform duration-[420ms] ease-out">
+                    <span className="absolute left-1/2 top-[5px] h-[13px] w-[4px] -translate-x-1/2 rounded-full bg-[#171717] shadow-[0_0_2px_rgba(255,255,255,0.9)]" />
                     <span className="h-2 w-2 rounded-full border border-white/60 bg-[#555]" />
                   </span>
                 </span>
-                <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#D4D4D4]">Explore work</span>
+                <span className="rounded-sm bg-black/85 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-white shadow-lg">Explore work</span>
               </a>
 
               <a
@@ -1766,7 +1758,7 @@ const HeroAndTunnelExperience: React.FC = () => {
                     <span className="h-2 w-2 rounded-full border border-white/60 bg-[#555]" />
                   </span>
                 </span>
-                <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#D4D4D4]">Talk to us</span>
+                <span className="rounded-sm bg-black/85 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-white shadow-lg">Talk to us</span>
               </a>
             </div>
           </div>
@@ -1775,7 +1767,7 @@ const HeroAndTunnelExperience: React.FC = () => {
           >
             <h1 className="text-[clamp(3.5rem,8vw,7.5rem)] font-bold leading-[0.91] tracking-[-0.075em] text-[#090909]">
               <span className="block">Build a brand.</span>
-              <span className="mt-1 block text-[#555555]">Make it matter.</span>
+              <span className="mt-1 block text-[#6B1028]">Make it matter.</span>
             </h1>
             <p className="mt-7 text-[clamp(1.35rem,2.5vw,2rem)] font-medium leading-[1.12] tracking-[-0.045em] text-[#333333] sm:mt-9">
               An identity people recognise and remember.
@@ -1801,7 +1793,7 @@ const HeroAndTunnelExperience: React.FC = () => {
                     <span className="h-2 w-2 rounded-full border border-white/60 bg-[#555]" />
                   </span>
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#2A1020]">Talk to us</span>
+                <span className="rounded-sm bg-white/90 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#24101D] shadow-lg">Talk to us</span>
               </a>
             </div>
           </div>
@@ -3397,7 +3389,7 @@ export function App() {
   return (
     <div className="min-h-screen bg-black text-white antialiased selection:bg-white selection:text-black">
       {/* Persistent Minimal Header */}
-      <header className="fixed top-0 left-0 right-0 z-40 bg-transparent">
+      <header className="fixed top-0 left-0 right-0 z-40 border-b border-white/10 bg-[#080808]/95 text-white shadow-[0_4px_24px_rgba(0,0,0,0.35)] backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:px-10">
           <a
             href="#top"
@@ -3414,7 +3406,7 @@ export function App() {
               <a
                 key={item.href}
                 href={item.href}
-                className="text-[14px] font-medium text-[#B5B5B5] transition-colors hover:text-white"
+                className="text-[14px] font-semibold text-[#F0F0F0] transition-colors hover:text-white"
               >
                 {item.label}
               </a>
