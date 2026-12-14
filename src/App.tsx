@@ -1767,7 +1767,7 @@ const HeroAndTunnelExperience: React.FC = () => {
           >
             <h1 className="text-[clamp(3.5rem,8vw,7.5rem)] font-bold leading-[0.91] tracking-[-0.075em] text-[#090909]">
               <span className="block">Build a brand.</span>
-              <span className="mt-1 block text-[#6B1028]">Make it matter.</span>
+              <span className="mt-1 block text-[var(--sd-accent)]">Make it matter.</span>
             </h1>
             <p className="mt-7 text-[clamp(1.35rem,2.5vw,2rem)] font-medium leading-[1.12] tracking-[-0.045em] text-[#333333] sm:mt-9">
               An identity people recognise and remember.
@@ -1814,7 +1814,7 @@ const HeroAndTunnelExperience: React.FC = () => {
             <div className="ml-auto w-fit max-w-[19rem] rounded-sm border border-black/10 bg-white/[0.97] p-4 text-right shadow-[0_12px_36px_rgba(0,0,0,0.18)] backdrop-blur-md sm:p-5">
               <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#454545]">Meancore · Brand Studio</p>
               <h2 className="text-[clamp(2.1rem,9.2vw,3.15rem)] font-bold leading-[0.9] tracking-[-0.075em] text-black">
-                Build a brand.<br /><span className="text-[#6B1028]">Make it matter.</span>
+                Build a brand.<br /><span className="text-[var(--sd-accent)]">Make it matter.</span>
               </h2>
               <p className="mt-3 ml-auto max-w-[15rem] text-sm leading-snug text-[#303030]">An identity people recognise and remember.</p>
               <a href="#contact" className="mt-4 inline-flex min-h-10 items-center border border-[#333333] px-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#111111]">
